@@ -29,10 +29,10 @@ button{cursor:pointer;border:0;background:none;padding:0;touch-action:manipulati
 svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #karte{position:absolute;inset:0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.mapboxgl-ctrl-bottom-left,.mapboxgl-ctrl-bottom-right{bottom:var(--panel)!important}
-.mapboxgl-popup{z-index:2}
-.mapboxgl-popup-content{background:var(--flaeche)!important;color:var(--text);border-radius:14px!important;padding:14px!important;box-shadow:var(--schatten)!important;font:15px/1.35 system-ui,-apple-system,sans-serif}
-.mapboxgl-popup-tip{border-top-color:var(--flaeche)!important;border-bottom-color:var(--flaeche)!important}
+.maplibregl-ctrl-bottom-left,.maplibregl-ctrl-bottom-right{bottom:var(--panel)!important}
+.maplibregl-popup{z-index:2}
+.maplibregl-popup-content{background:var(--flaeche)!important;color:var(--text);border-radius:14px!important;padding:14px!important;box-shadow:var(--schatten)!important;font:15px/1.35 system-ui,-apple-system,sans-serif}
+.maplibregl-popup-tip{border-top-color:var(--flaeche)!important;border-bottom-color:var(--flaeche)!important}
 
 /* Start und Ziel */
 .suche{position:absolute;z-index:3;top:calc(10px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));right:calc(10px + env(safe-area-inset-right));max-width:460px}
@@ -51,6 +51,8 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 #treffer button:hover,#treffer button:focus-visible{background:var(--wahl)}
 #treffer small,#treffer p{display:block;color:var(--leise);font-size:14px}
 #treffer p{margin:0;padding:10px}
+#treffer .adresse{color:var(--linie);font-weight:600}
+.warnung{color:var(--warn)}
 
 .rand{position:absolute;z-index:2;right:calc(10px + env(safe-area-inset-right));bottom:calc(var(--panel) + 34px);display:grid;gap:10px}
 .rund{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
@@ -105,7 +107,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 .reihen i{display:block;height:12px;border-radius:3px;background:var(--linie);min-width:2px}
 .reihen span:last-child{text-align:right}
 @media(min-width:760px){.panel{left:16px;right:auto;bottom:16px;width:440px;max-height:calc(100% - 136px);border-radius:22px;box-shadow:var(--schatten)}.mehr{max-height:none}
-  .rand{bottom:44px}.mapboxgl-ctrl-bottom-right{bottom:0!important}.mapboxgl-ctrl-bottom-left{bottom:0!important;left:466px!important}}
+  .rand{bottom:44px}.maplibregl-ctrl-bottom-right{bottom:0!important}.maplibregl-ctrl-bottom-left{bottom:0!important;left:466px!important}}
 .regler:focus-visible{outline:none}.regler:focus-visible .daumen{outline:3px solid var(--linie);outline-offset:2px}
 @media(max-width:359px){#wert{font-size:32px}#wert span{font-size:15px;margin-right:5px}}
 @media(max-height:460px) and (min-width:600px){.panel{left:8px;right:auto;bottom:8px;width:min(440px,54%);max-height:calc(100% - 16px);border-radius:22px}.suche{left:auto;width:min(340px,38%)}.rand{bottom:44px}.mehr{max-height:none}}
@@ -146,7 +148,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
   <div class="karte-oben">
     <div class="feld"><i aria-hidden="true"></i>
       <input id="q" type="search" placeholder="Startort" aria-label="Startort suchen" autocomplete="off" enterkeyhint="search">
-      <button id="menue" type="button" aria-label="Mapbox-Schlüssel ändern"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button>
+      <button id="menue" type="button" aria-label="Verkehrsquelle einstellen"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button>
     </div>
     <div class="feld ziel"><i aria-hidden="true"></i>
       <input id="z" type="search" placeholder="Ziel: Was ist gleich weit weg?" aria-label="Zielort suchen" autocomplete="off" enterkeyhint="search">
@@ -184,18 +186,19 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 
 <div class="einrichten" id="einrichten" hidden>
   <form id="formular">
-    <h1>Wie weit komme ich gerade?</h1>
-    <p>Karte, Verkehrslage und Fahrzeiten kommen von Mapbox. Dafür brauchst du einmalig einen eigenen, kostenlosen Zugangsschlüssel.</p>
+    <h1>Verkehr auf allen Straßen</h1>
+    <p>Die Karte läuft ohne Anmeldung, dann mit den Staus auf deutschen Autobahnen. Mit einem kostenlosen TomTom-Schlüssel rechnet sie den Verkehr auf allen Straßen ein.</p>
     <ol>
-      <li><a href="https://account.mapbox.com/auth/signup/" target="_blank" rel="noopener">Konto bei Mapbox anlegen</a>. „Start without a card“ geht ohne Kreditkarte.</li>
-      <li>E-Mail bestätigen und den Schlüssel auf der Seite <a href="https://console.mapbox.com/account/access-tokens/" target="_blank" rel="noopener">Access Tokens</a> kopieren. Er beginnt mit <b>pk.</b></li>
+      <li><a href="https://developer.tomtom.com/user/register" target="_blank" rel="noopener">Konto bei TomTom anlegen</a>. Eine Kreditkarte ist nicht nötig.</li>
+      <li>Im Konto den „API Key“ kopieren.</li>
       <li>Hier einfügen.</li>
     </ol>
-    <label for="token">Mapbox-Schlüssel</label>
-    <input id="token" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="pk.…">
+    <label for="token">TomTom-Schlüssel (freiwillig)</label>
+    <input id="token" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
     <p id="meldung" role="alert"></p>
-    <button class="haupt" id="los" type="submit">Karte öffnen</button>
-    <button class="neben" id="zurueck" type="button" hidden>Zurück zur Karte</button>
+    <button class="haupt" id="los" type="submit">Prüfen und einschalten</button>
+    <button class="neben" id="ohne" type="button" hidden>Schlüssel entfernen</button>
+    <button class="neben" id="zurueck" type="button">Zurück zur Karte</button>
     <p class="klein">Der Schlüssel bleibt in diesem Browser auf deinem Gerät. Er steht nicht in der Datei und nicht in der Webadresse.</p>
   </form>
 </div>
@@ -203,37 +206,6 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:ro
 <script>
 {
 'use strict';
-/* ---------- Einstellungen ---------- */
-const MAX=1440;                                        // Regler bis 24 h reine Fahrzeit
-const STUFEN=[5,10,15,20,25,30,35,40,45,50,55,60];     // Grundlinien; Mapbox-Isochronen enden bei 60 min
-const GL_VERSIONEN=['3.37.0','3.29.0','3.9.0'];        // Kartenbibliothek, der Reihe nach probiert
-const API='https://api.mapbox.com';
-
-/* ---------- Helfer ---------- */
-const $=id=>document.getElementById(id);
-const merke={lies(k){try{return localStorage.getItem(k)}catch{return null}},
-             setz(k,v){try{localStorage.setItem(k,v)}catch{}}};
-const dunkel=matchMedia('(prefers-color-scheme:dark)'),ruhig=matchMedia('(prefers-reduced-motion:reduce)');
-const uhr=t=>new Date(t).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
-const zahl=(n,s=0)=>n.toLocaleString('de-DE',{maximumFractionDigits:s});
-const dauerText=m=>{m=Math.round(m);return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')};
-const kmText=k=>k<10?zahl(k,1)+' km':zahl(k)+' km';
-const HIMMEL=['N','NO','O','SO','S','SW','W','NW'],himmel=w=>HIMMEL[Math.round(w/45)%8];
-const pause=(ms,signal)=>new Promise((ok,nein)=>{const u=setTimeout(ok,ms);signal?.addEventListener('abort',()=>{clearTimeout(u);nein(new DOMException('','AbortError'))},{once:true})});
-const el=(tag,eig={},...kinder)=>{const e=Object.assign(document.createElement(tag),eig);e.append(...kinder);return e};
-const an=id=>$(id).getAttribute('aria-pressed')==='true';
-const leer={type:'FeatureCollection',features:[]};
-
-let token=merke.lies('iso.token')||'';
-let karte=null,bereit=false,startMarke=null,zielMarke=null,popup=null;
-let start=null,zielort=null;                           // {lng,lat,name}
-let route=null;                                        // {min,uebl,km,linie,baender,spitze,zeit}
-let T=Math.min(MAX,Math.max(1,Math.round(+merke.lies('iso.min'))||30));
-let anZiel=false;                                      // Regler steht auf der Fahrzeit zum Ziel
-let iso=new Map(),fernbild=new Map(),feld=null;        // Minuten -> {flaechen,zeit}
-let gezeigt=null;                                      // {T,flaechen,fertig,zeit}
-let lauf=0,abbruch=new AbortController(),offen=0,wartet=false,fehler='',autoZoom=true,letzterAbruf=0;
-
 /* ---------- Geometrie ---------- */
 const RAD=Math.PI/180,ERDE=6371;
 function ziel(o,winkel,km){
@@ -262,45 +234,53 @@ const ringFlaeche=r=>r.reduce((s,[x,y],i)=>{const [u,v]=r[(i+1)%r.length];return
 
 /* ---------- Zeitfeld für lange Fahrten ----------
    Raster aus 72 Richtungen (alle 5°) und Ringen, deren Abstand mit der Entfernung wächst.
-   Gemessen wird nur dort, wo die gesuchte Linie verläuft: erst jeder zweite Punkt, dann jeder. */
+   Jede Abfrage misst bis zu 99 Punkte: zuerst 24 Richtungen in vier Entfernungen, danach die Punkte dicht an der Linie. */
 const NW=72,NR=72,R0=10,QL=Math.log(1.19)/2;
 const ringKm=j=>R0*Math.exp(j*QL);
 const zelleKm=km=>km*QL;
 const wi=i=>(i%NW+NW)%NW;
 function neuesFeld(start){return {start,punkte:new Map(),delta:null}}
 
-/* Fahrzeit in min an jedem Rasterpunkt: gemessen, sonst aus dem Umfeld geschätzt */
+/* Fahrzeit in min an jedem Rasterpunkt: gemessen, sonst aus dem Tempo der gemessenen Nachbarn geschätzt */
 function feldWerte(feld,T){
-  const W=new Float64Array(NW*NR),proben=[];
-  for(const [k,p] of feld.punkte)if(p.t<Infinity){const i=Math.floor(k/NR),j=k%NR;proben.push([i,j,ringKm(j)/p.t])}
-  const d=i=>feld.delta?feld.delta.werte[i]:0;
-  for(let i=0;i<NW;i++)for(let j=0;j<NR;j++){
-    const k=i*NR+j,km=ringKm(j),p=feld.punkte.get(k);
-    if(j===0){W[k]=0;continue}
-    if(j===NR-1){W[k]=Infinity;continue}
-    if(p){W[k]=p.t===Infinity?Infinity:Math.max(.1,p.t+d(i));continue}
-    if(km<T/60*18){W[k]=0;continue}
-    if(km>T/60*140){W[k]=1e9;continue}
-    // Punkt zwischen gemessenen Nachbarn: mitteln
-    const i0=i-i%2,j0=j-j%2,ecken=[];
-    for(const a of i%2?[i0,i0+2]:[i0])for(const b of j%2?[j0,j0+2]:[j0]){const q=feld.punkte.get(wi(a)*NR+b);ecken.push(q?q.t/ringKm(b):NaN)}
-    if(ecken.length>1&&ecken.every(e=>e<Infinity)){W[k]=Math.max(.1,ecken.reduce((s,e)=>s+e,0)/ecken.length*km+d(i));continue}
-    if(ecken.length>1&&ecken.every(e=>e===Infinity)){W[k]=Infinity;continue}
-    // sonst Tempo des nächsten gemessenen Punkts übernehmen
-    let v=65/60,best=1e9;
-    for(const [a,b,tempo] of proben){let u=Math.abs(a-i);u=Math.min(u,NW-u);const e=u*u+(b-j)**2;if(e<best){best=e;v=tempo}}
-    W[k]=Math.max(.1,km/v+d(i));
+  const W=new Float64Array(NW*NR),spur=[...Array(NW)].map(()=>[]),d=i=>feld.delta?feld.delta.werte[i]:0;
+  for(const [k,p] of feld.punkte)spur[Math.floor(k/NR)].push({j:k%NR,v:p.t===Infinity?0:ringKm(k%NR)/(p.t+(p.plus||0)),frei:p.t===Infinity?0:ringKm(k%NR)/p.t});
+  spur.forEach(x=>x.sort((a,b)=>a.j-b.j));
+  const mitSpur=[...Array(NW).keys()].filter(i=>spur[i].some(x=>x.v));
+  const tempo=(i,j)=>{                                // km/min entlang einer gemessenen Richtung
+    const s=spur[i].filter(x=>x.v);let u=null,o=null;for(const x of s){if(x.j<=j)u=x;else{o=x;break}}
+    if(!u)return o.v;if(!o){const zu=spur[i].find(x=>!x.v&&x.j>u.j);return zu&&j>=(u.j+zu.j)/2?0:u.v}
+    const zu=spur[i].find(x=>!x.v&&x.j>u.j&&x.j<o.j);if(zu&&zu.j===j)return 0;
+    return u.v+(o.v-u.v)*(j-u.j)/(o.j-u.j)};
+  for(let i=0;i<NW;i++){
+    let l=i,r=i,wl=0;
+    if(mitSpur.length&&!mitSpur.includes(i)){while(!mitSpur.includes(wi(l)))l--;while(!mitSpur.includes(wi(r)))r++;wl=(r-i)/(r-l)}
+    for(let j=0;j<NR;j++){
+      const k=i*NR+j,km=ringKm(j),p=feld.punkte.get(k);
+      if(j===0){W[k]=0;continue}
+      if(j===NR-1){W[k]=Infinity;continue}
+      if(p){W[k]=p.t===Infinity?Infinity:Math.max(.1,p.t+(p.plus||0)+d(i));continue}
+      if(km<T/60*18){W[k]=0;continue}
+      if(km>T/60*140){W[k]=1e9;continue}
+      let v=65/60;
+      if(mitSpur.length){if(l===r)v=tempo(i,j);else{const a=tempo(wi(l),j),b=tempo(wi(r),j);v=a&&b?1/(wl/a+(1-wl)/b):wl>.5?a:b}}
+      W[k]=v?Math.max(.1,km/v+d(i)):Infinity;
+    }
   }
   return W;
 }
-/* Ungemessene Ecken aller Zellen, durch die die Linie läuft (s=2 grob, s=1 fein) */
-function feldLuecken(feld,W,T,s){
-  const offen=new Set();
-  for(let i=0;i<NW;i+=s)for(let j=0;j+s<NR;j+=s){
-    const e=[i*NR+j,wi(i+s)*NR+j,wi(i+s)*NR+j+s,i*NR+j+s],n=e.filter(k=>W[k]<=T).length;
-    if(n&&n<4)for(const k of e)if(!feld.punkte.has(k)&&k%NR&&k%NR<NR-1)offen.add(k);
+/* Welche Punkte bringen am meisten? Erst ein Fächer über alle Richtungen, dann die offenen Stellen direkt an der Linie */
+function feldAuswahl(feld,W,T,max){
+  const offen=k=>!feld.punkte.has(k)&&k%NR>0&&k%NR<NR-1,grob=[],fein=[];
+  for(let i=0;i<NW;i++){
+    let j=NR-2;while(j>0&&!(W[i*NR+j]<=T))j--;
+    if(i%3===0){
+      let nah=0;for(let q=j-6;q<=j+7;q++)if(feld.punkte.has(i*NR+q))nah++;
+      if(nah<2)for(const q of [j-4,j-1,j+2,j+5])if(offen(i*NR+q))grob.push(i*NR+q);
+    }
+    for(const k of [i*NR+j,i*NR+j+1])if(offen(k))fein.push({k,r:[0,2,1][i%3]+(k%NR===j?0:.1)});
   }
-  return [...offen];
+  return [...new Set([...grob,...fein.sort((a,b)=>a.r-b.r).map(x=>x.k)])].slice(0,max);
 }
 const feldOrt=(feld,k)=>ziel(feld.start,Math.floor(k/NR)*360/NW,ringKm(k%NR));
 
@@ -355,175 +335,423 @@ function verteile(paare){
   return w;
 }
 
-/* ---------- Mapbox-Abfragen ---------- */
-function fehlerText(s){
-  if(s===401)return 'Mapbox lehnt den Schlüssel ab. Bitte prüfen und neu einfügen.';
-  if(s===403)return 'Der Schlüssel ist für diese Webadresse oder Funktion nicht freigegeben.';
-  if(s===429)return 'Abfragelimit bei Mapbox erreicht. Später erneut versuchen.';
-  if(s===0)return 'Keine Verbindung zu Mapbox. Internet prüfen und neu laden.';
-  return 'Mapbox antwortet mit Fehler '+s+'. Später erneut versuchen.';
+/* ---------- Freie Dienste: Abfragen und Tempolimits der Server ---------- */
+const VALHALLA='https://valhalla1.openstreetmap.de',BAHN='https://verkehr.autobahn.de/o/autobahn/',TOMTOM='https://api.tomtom.com';
+let beiWarten=()=>{};
+const pause=(ms,signal)=>new Promise((ok,nein)=>{const u=setTimeout(ok,ms);signal?.addEventListener('abort',()=>{clearTimeout(u);nein(new DOMException('','AbortError'))},{once:true})});
+const AUSGELASTET='Der freie Routendienst ist gerade ausgelastet. Bitte in einer Minute erneut versuchen.',KEINE_ANTWORT='Der freie Routendienst antwortet nicht. Internet prüfen und erneut versuchen.';
+const dienstFehler=(status,text)=>Object.assign(new Error(text),{status});
+const punktText=([x,y])=>(+x).toFixed(5)+','+(+y).toFixed(5);
+
+/* Antwort als JSON; Netzfehler und Zeitüberschreitung ergeben status 0 */
+async function frage(url,signal,ms=25000,koerper){
+  const c=new AbortController(),u=setTimeout(()=>c.abort(),ms),ab=()=>c.abort();
+  signal?.addEventListener('abort',ab,{once:true});
+  try{const r=await fetch(url,{signal:c.signal,...(koerper?{method:'POST',body:koerper}:{})});let d=null;try{d=await r.json()}catch{}return {ok:r.ok&&!!d,status:r.status,d}}
+  catch{if(signal?.aborted)throw new DOMException('','AbortError');return {ok:false,status:0,d:null}}
+  finally{clearTimeout(u);signal?.removeEventListener('abort',ab)}
 }
-/* Mapbox erlaubt je Minute 60 Matrix-Abfragen (üblich) und 30 (mit Verkehr): vorher selbst bremsen */
-const bremse={ueblich:{max:56,z:[]},verkehr:{max:28,z:[]}};
-async function bremsen(art,signal){
-  const b=bremse[art];
-  for(;;){
-    const jetzt=Date.now();b.z=b.z.filter(t=>jetzt-t<61000);
-    if(b.z.length<b.max){b.z.push(jetzt);if(wartet){wartet=false;anzeige()}return}
-    wartet=true;anzeige();await pause(Math.max(200,61000-(jetzt-b.z[0])),signal);
+/* Takt: höchstens eine Abfrage je „abstand“, bis zu „vorrat“ davon sofort */
+const takt=(abstand,vorrat=1)=>({abstand,vorrat,plan:0,sperre:0});
+const warteZeit=t=>Math.max(0,Math.max(t.plan-t.abstand*(t.vorrat-1),t.sperre)-Date.now());
+async function dran(t,signal){
+  const w=warteZeit(t);t.plan=Math.max(Date.now()+w,t.plan)+t.abstand;
+  if(w>4000)beiWarten(true);
+  if(w)await pause(w,signal);
+  beiWarten(false);
+}
+const valhallaTakt=takt(1200,3),tomtomTakt=takt(230,4),nominatimTakt=takt(1200);
+
+/* OSRM: beide Server betreibt FOSSGIS, sie rechnen gleich. Erlaubt ist höchstens eine Abfrage je Sekunde.
+   Der zweite lässt eine Tabelle je zehn Sekunden zu und springt nur ein */
+const OSRM=[{url:'https://router.project-osrm.org',takt:takt(1300),pause:0},{url:'https://routing.openstreetmap.de/routed-car',takt:takt(10000),pause:0}];
+async function osrm(pfad,werte,signal){
+  let status=0;
+  for(let v=0;v<3;v++){
+    const [a,b]=OSRM,s=a.pause<=Date.now()||a.pause<=b.pause?a:b;
+    await dran(s.takt,signal);
+    const r=await frage(s.url+pfad+'?'+new URLSearchParams(werte),signal,16000);
+    if(r.ok&&r.d.code==='Ok')return r.d;
+    if(r.status===400||r.d?.code==='NoRoute'||r.d?.code==='NoSegment')throw dienstFehler(-1,'Dorthin gibt es keine Straßenverbindung.');
+    status=r.status;s.pause=Date.now()+60000;
   }
+  throw dienstFehler(status,status===429?AUSGELASTET:KEINE_ANTWORT);
 }
-const monat=new Date().toISOString().slice(0,7);
-let zaehler={monat,isochrone:0,matrix:0};
-try{const z=JSON.parse(merke.lies('iso.zaehler'));if(z?.monat===monat)zaehler=z}catch{}
-const zaehle=(art,n)=>{zaehler[art]+=n;merke.setz('iso.zaehler',JSON.stringify(zaehler))};
-
-const hinweisFehler=t=>Object.assign(new Error(t),{status:-1});     // erwartbar, nur anzeigen
-
-async function hole(pfad,werte,signal,versuche=1){
-  const url=API+pfad+'?'+new URLSearchParams({...werte,access_token:token});
-  for(let v=1;;v++){
-    let r;
-    try{r=await fetch(url,{signal})}
-    catch(e){if(e.name==='AbortError')throw e;throw Object.assign(new Error(fehlerText(0)),{status:0})}
-    if(r.ok)return r.json();
-    if(r.status===429&&v<versuche){wartet=true;anzeige();await pause(15000,signal);wartet=false;continue}
-    throw Object.assign(new Error(fehlerText(r.status)),{status:r.status});
+/* Mitte eines Staus mit Fahrtrichtung. Anfang und Ende liegen oft an Ausfahrten und taugen nicht als Messpunkt */
+function stauMitte(s){
+  let rest=s.km/2,i=1;
+  for(;i<s.linie.length-1;i++){const d=luftlinie(s.linie[i-1],s.linie[i]);if(d>=rest)break;rest-=d}
+  const [a,b]=[s.linie[i-1],s.linie[i]],f=Math.min(1,rest/(luftlinie(a,b)||1));
+  return {ort:[a[0]+f*(b[0]-a[0]),a[1]+f*(b[1]-a[1])],kurs:Math.round(richtung(a,b))%360};
+}
+const TABELLE=99;                                      // Punkte je Abfrage, Staus zählen mit
+/* Fahrzeiten von einem Punkt zu bis zu 99 anderen: [{min,plus,auf,km,ort}], min=Infinity ohne Straßenverbindung.
+   Ist der Weg über die Staumitte genauso lang wie der direkte, liegt der Stau auf der Strecke:
+   auf = diese Staus mit der Fahrzeit bis dorthin, plus = ihr Zeitverlust */
+async function tabelle(von,orte,staus,signal){
+  const n=orte.length,m=staus.map(stauMitte);
+  const d=await osrm('/table/v1/driving/'+[von,...orte,...m.map(x=>x.ort)].map(punktText).join(';'),{sources:[0,...m.map((_,j)=>1+n+j)].join(';'),annotations:'duration,distance',generate_hints:'false',
+    ...(m.length?{bearings:[...Array(n+1).fill(''),...m.map(x=>x.kurs+',45')].join(';')}:{})},signal);
+  const t=d.durations.map(z=>z.map(s=>s==null?Infinity:s/60));
+  return orte.map((p,i)=>{
+    const min=t[0][1+i],auf=min<Infinity?staus.map((s,j)=>({s,ab:t[0][1+n+j],um:t[0][1+n+j]+t[1+j][1+i]-min})).filter(x=>Math.abs(x.um)<=Math.max(.7,.007*min)):[];
+    return {min,auf,plus:auf.reduce((v,x)=>v+x.s.min,0),km:(d.distances?.[0]?.[1+i]??NaN)/1000,ort:d.destinations?.[1+i]?.location||p}});
+}
+/* Valhalla (FOSSGIS): Linien bis 60 min, Fahrzeiten in der Nähe, Routen über jede Entfernung */
+async function valhalla(pfad,q,signal){
+  let r;
+  for(let v=0;v<4;v++){
+    await dran(valhallaTakt,signal);
+    r=await frage(VALHALLA+pfad,signal,30000,JSON.stringify(q));
+    if(r.ok)return r.d;
+    if(r.status===400)throw dienstFehler(-1,r.d?.error_code===171||r.d?.error_code===170?'Hier ist keine Straße in der Nähe. Punkt verschieben.':'Dorthin gibt es keine Straßenverbindung.');
+    valhallaTakt.sperre=Date.now()+(r.status===429?6000:3000);
   }
+  throw dienstFehler(r.status,r.status===429?AUSGELASTET:KEINE_ANTWORT);
 }
-const punktText=(lng,lat)=>lng.toFixed(6)+','+lat.toFixed(6);
-
-/* Bis vier Linien je Abfrage; driving-traffic ohne Abfahrtszeit bedeutet: Abfahrt jetzt */
-async function holeIso(stufen,ort,signal){
-  zaehle('isochrone',1);
-  const d=await hole('/isochrone/v1/mapbox/driving-traffic/'+punktText(ort.lng,ort.lat),{contours_minutes:stufen.join(','),polygons:'true',denoise:'0.3'},signal);
-  const m=new Map();
+const stelle=([x,y],mehr)=>({lon:+(+x).toFixed(5),lat:+(+y).toFixed(5),...mehr});
+/* Fertige Linien gleicher Fahrzeit, vier je Abfrage */
+async function linienNah(ort,stufen,signal){
+  const d=await valhalla('/isochrone',{locations:[stelle([ort.lng,ort.lat])],costing:'auto',contours:[...stufen].sort((a,b)=>a-b).map(time=>({time})),polygons:true,denoise:.3},signal),m=new Map();
   for(const f of d.features||[]){
-    const g=f.geometry||{},s=+f.properties?.contour;
-    const t=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:g.type==='LineString'?[[g.coordinates]]:[];
-    if(t.length)m.set(s,(m.get(s)||[]).concat(t));
+    const g=f.geometry||{},s=Math.round(+f.properties?.contour),t=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[];
+    const gut=t.filter(p=>p[0]?.length>3);if(gut.length)m.set(s,(m.get(s)||[]).concat(gut));
   }
   return m;
 }
-/* Fahrzeiten vom Start zu vielen Punkten: [{min,km,ort}], min=Infinity ohne Straßenverbindung */
-async function messe(orte,art,signal){
-  const je=art==='verkehr'?9:24,teile=[],von=start;
-  for(let i=0;i<orte.length;i+=je)teile.push(orte.slice(i,i+je));
-  return (await Promise.all(teile.map(async t=>{
-    await bremsen(art,signal);zaehle('matrix',Math.max(2,t.length));
-    const d=await hole(`/directions-matrix/v1/mapbox/${art==='verkehr'?'driving-traffic':'driving'}/`+[[von.lng,von.lat],...t].map(p=>punktText(...p)).join(';'),
-      {sources:'0',destinations:t.map((_,i)=>i+1).join(';'),annotations:'duration,distance'},signal,3);
-    return t.map((p,i)=>{const s=d.durations?.[0]?.[i];return {min:s==null?Infinity:s/60,km:(d.distances?.[0]?.[i]??NaN)/1000,ort:d.destinations?.[i]?.location||p}});
-  }))).flat();
+/* Fahrzeiten im Umkreis von rund 100 Straßenkilometern; höchstens 100 Paare je Abfrage */
+async function matrixNah(von,nach,signal){
+  const d=(await valhalla('/sources_to_targets',{sources:von,targets:nach,costing:'auto',verbose:false},signal)).sources_to_targets;
+  return {min:d.durations.map(z=>z.map(s=>s==null?Infinity:s/60)),km:d.distances};
 }
-async function holeRoute(a,b,signal){
-  const d=await hole('/directions/v5/mapbox/driving-traffic/'+punktText(a.lng,a.lat)+';'+punktText(b.lng,b.lat),{geometries:'geojson',overview:'full',annotations:'speed,distance'},signal,2);
-  const r=d.routes?.[0];
-  if(!r)throw hinweisFehler('Zu diesem Ziel gibt es keine Straßenverbindung.');
-  const g=[0,0,0,0,0];let spitze=0;
-  for(const l of r.legs||[])(l.annotation?.speed||[]).forEach((v,i)=>{
-    const k=v*3.6,m=l.annotation.distance?.[i]||0;g[k<30?0:k<60?1:k<90?2:k<120?3:4]+=m/1000;if(m>50)spitze=Math.max(spitze,k)});
-  return {min:r.duration/60,uebl:r.duration_typical?r.duration_typical/60:null,km:r.distance/1000,linie:r.geometry,baender:g,spitze,zeit:Date.now()};
+async function zeitenNah(von,orte,signal){
+  const teile=[];for(let i=0;i<orte.length;i+=90)teile.push(orte.slice(i,i+90));
+  return (await Promise.all(teile.map(async t=>{const m=await matrixNah([stelle(von)],t.map(p=>stelle(p)),signal);return t.map((p,i)=>({min:m.min[0][i],km:m.km[0][i]??NaN,ort:p}))}))).flat();
+}
+/* Valhalla liefert Linien gepackt (sechs Nachkommastellen) */
+function entpacke(t){
+  const aus=[];let i=0,y=0,x=0;
+  const zahl=()=>{let b,s=0,r=0;do{b=t.charCodeAt(i++)-63;r|=(b&31)<<s;s+=5}while(b>=32);return r&1?~(r>>1):r>>1};
+  while(i<t.length){y+=zahl();x+=zahl();aus.push([x/1e6,y/1e6])}
+  return aus;
+}
+async function routeNah(a,b,nurZeit,signal){
+  const d=await valhalla('/route',{locations:[stelle(a),stelle(b)],costing:'auto',directions_type:nurZeit?'none':'maneuvers'},signal),t=d.trip,g=[0,0,0,0,0];let spitze=0;
+  if(!t?.summary)throw dienstFehler(-1,'Dorthin gibt es keine Straßenverbindung.');
+  if(!nurZeit)for(const l of t.legs)for(const m of l.maneuvers||[]){if(!m.time)continue;const k=m.length/m.time*3600;g[k<30?0:k<60?1:k<90?2:k<110?3:4]+=m.length;if(m.length>2)spitze=Math.max(spitze,k)}
+  return {min:t.summary.time/60,km:t.summary.length,linie:nurZeit?null:{type:'LineString',coordinates:t.legs.flatMap(l=>entpacke(l.shape))},baender:g,spitze};
+}
+/* Staumeldungen der Autobahn GmbH: alle Autobahnen, acht Abfragen gleichzeitig */
+async function bahnMeldungen(signal){
+  const l=await frage(BAHN,signal,12000);if(!l.ok)throw dienstFehler(l.status,'Keine Staudaten');
+  const rest=(l.d.roads||[]).map(s=>s.trim()),alle=[];let gut=0;
+  await Promise.all([...Array(8)].map(async()=>{
+    while(rest.length){
+      const a=rest.shift(),r=await frage(BAHN+encodeURIComponent(a)+'/services/warning',signal,12000);
+      if(!r.ok)continue;gut++;
+      for(const w of r.d.warning||[]){
+        if(w.future===true||w.future==='true')continue;
+        const g=w.geometry||{},c=g.type==='MultiLineString'?g.coordinates.flat():g.type==='LineString'?g.coordinates:[[+w.coordinate?.long,+w.coordinate?.lat]];
+        const linie=c.map(p=>[+p[0],+p[1]]).filter((p,i,q)=>isFinite(p[0])&&isFinite(p[1])&&(!i||p[0]!==q[i-1][0]||p[1]!==q[i-1][1]));
+        if(!linie.length)continue;
+        let km=0;for(let i=1;i<linie.length;i++)km+=luftlinie(linie[i-1],linie[i]);
+        alle.push({strasse:a,titel:(w.title||a).trim(),richtung:(w.subtitle||'').trim(),min:+w.delayTimeValue||0,tempo:+w.averageSpeed||0,gesperrt:w.isBlocked===true||w.isBlocked==='true',linie,km});
+      }
+    }
+  }));
+  if(!gut)throw dienstFehler(0,'Keine Staudaten');
+  return {zeit:Date.now(),alle};
+}
+/* Staus entlang einer bekannten Route */
+function stausAufRoute(linie,staus){
+  return staus.filter(s=>{
+    if(s.linie.length<2)return false;
+    return [.2,.5,.8].every(q=>{
+      const i=Math.min(s.linie.length-2,Math.floor(q*(s.linie.length-1))),[x,y]=s.linie[i],w=richtung(s.linie[i],s.linie[i+1]),c=Math.cos(y*RAD)*RAD*ERDE,f=RAD*ERDE;
+      for(let j=1;j<linie.length;j++){
+        const ax=(linie[j-1][0]-x)*c,ay=(linie[j-1][1]-y)*f,bx=(linie[j][0]-x)*c,by=(linie[j][1]-y)*f;
+        if(Math.min(Math.abs(ax),Math.abs(bx))>3&&ax*bx>0||Math.min(Math.abs(ay),Math.abs(by))>3&&ay*by>0)continue;
+        const ux=bx-ax,uy=by-ay,t=Math.min(1,Math.max(0,-(ax*ux+ay*uy)/(ux*ux+uy*uy||1)));
+        if((ax+t*ux)**2+(ay+t*uy)**2>.0064)continue;
+        let dw=Math.abs(richtung(linie[j-1],linie[j])-w);dw=Math.min(dw,360-dw);if(dw<50)return true;
+      }
+      return false;
+    });
+  });
+}
+/* TomTom (nur mit eigenem Schlüssel): Fahrzeit mit Verkehr auf allen Straßen */
+async function routeTomtom(a,b,key,nurZeit,signal){
+  let r;
+  for(let v=0;v<3;v++){
+    await dran(tomtomTakt,signal);
+    r=await frage(`${TOMTOM}/routing/1/calculateRoute/${a[1].toFixed(6)},${a[0].toFixed(6)}:${b[1].toFixed(6)},${b[0].toFixed(6)}/json?`+new URLSearchParams({key,traffic:'true',travelMode:'car',routeType:'fastest',computeTravelTimeFor:'all',...(nurZeit?{routeRepresentation:'summaryOnly'}:{})}),signal);
+    if(r.status!==429)break;
+    tomtomTakt.sperre=Date.now()+1500;
+  }
+  if(r.status===401||r.status===403)throw dienstFehler(r.status,'TomTom lehnt den Schlüssel ab. Bitte in den Einstellungen prüfen.');
+  const w=r.d?.routes?.[0],s=w?.summary;
+  if(!s)throw dienstFehler(r.status===400?-1:r.status,r.status===400?'Dorthin gibt es keine Straßenverbindung.':'TomTom antwortet gerade nicht.');
+  return {min:s.travelTimeInSeconds/60,uebl:(s.historicTrafficTravelTimeInSeconds||s.noTrafficTravelTimeInSeconds||s.travelTimeInSeconds)/60,km:s.lengthInMeters/1000,
+    linie:nurZeit?null:{type:'LineString',coordinates:(w.legs||[]).flatMap(l=>(l.points||[]).map(p=>[p.longitude,p.latitude]))}};
+}
+/* Ortssuche: Vorschläge beim Tippen, ganze Adressen erst auf Wunsch (Nominatim erlaubt keine Vorschläge) */
+let photonAus=false;
+async function vorschlaege(q,nah,signal){
+  if(!photonAus){
+    const r=await frage('https://photon.komoot.io/api/?'+new URLSearchParams({q,lang:'de',limit:'6',lat:nah.lat.toFixed(3),lon:nah.lng.toFixed(3)}),signal,3500);
+    if(r.ok&&r.d.features)return r.d.features.map(f=>{const p=f.properties,name=p.name||[p.street,p.housenumber].filter(Boolean).join(' ');
+      return {name,zusatz:[p.name&&[p.street,p.housenumber].filter(Boolean).join(' '),p.city!==name&&p.city,p.state,p.country].filter(Boolean).join(', '),lng:f.geometry.coordinates[0],lat:f.geometry.coordinates[1]}}).filter(o=>o.name);
+    photonAus=true;
+  }
+  const r=await frage('https://geocoding-api.open-meteo.com/v1/search?'+new URLSearchParams({name:q,language:'de',count:'20'}),signal,8000);
+  if(!r.ok)throw dienstFehler(r.status,'Die Ortssuche antwortet nicht. Tippe stattdessen auf die Karte.');
+  return (r.d.results||[]).map(o=>({name:o.name,zusatz:[o.admin3!==o.name&&o.admin3,o.admin1,o.country].filter(Boolean).join(', '),lng:o.longitude,lat:o.latitude,
+    rang:Math.log10((o.population||0)+300)-luftlinie([nah.lng,nah.lat],[o.longitude,o.latitude])/250})).sort((a,b)=>b.rang-a.rang).slice(0,6);
+}
+async function adresse(q,nah,signal){
+  await dran(nominatimTakt,signal);
+  const r=await frage('https://nominatim.openstreetmap.org/search?'+new URLSearchParams({q,format:'jsonv2',limit:'6','accept-language':'de',viewbox:[nah.lng-2,nah.lat+1.5,nah.lng+2,nah.lat-1.5].map(x=>x.toFixed(2)).join(',')}),signal,10000);
+  if(!r.ok)throw dienstFehler(r.status,'Die Adresssuche antwortet nicht. Tippe stattdessen auf die Karte.');
+  return r.d.map(o=>{const t=o.display_name.split(', ');return {name:o.name||t.slice(0,2).join(' '),zusatz:t.slice(1).join(', '),lng:+o.lon,lat:+o.lat}});
+}
+async function ortsname(lng,lat){
+  await dran(nominatimTakt);
+  const r=await frage('https://nominatim.openstreetmap.org/reverse?'+new URLSearchParams({lat,lon:lng,format:'jsonv2','accept-language':'de',zoom:'17'}),null,8000);
+  const a=r.d?.address;if(!a)return '';
+  return [a.road,a.town||a.city||a.village||a.municipality].filter(Boolean).join(', ')||r.d.name||'';
 }
 
+/* ---------- Einstellungen ---------- */
+const MAX=1440;                                        // Regler bis 24 h reine Fahrzeit
+const STUFEN=[5,10,15,20,25,30,35,40,45,50,55,60];     // Grundlinien; der Isochronen-Dienst endet bei 60 min
+const BIBLIOTHEK=['https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl','https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl'];
+const STIL='https://tiles.openfreemap.org/styles/';
+
+/* ---------- Helfer ---------- */
+const $=id=>document.getElementById(id);
+const merke={lies(k){try{return localStorage.getItem(k)}catch{return null}},
+             setz(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+const dunkel=matchMedia('(prefers-color-scheme:dark)'),ruhig=matchMedia('(prefers-reduced-motion:reduce)');
+const uhr=t=>new Date(t).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+const zahl=(n,s=0)=>n.toLocaleString('de-DE',{maximumFractionDigits:s});
+const dauerText=m=>{m=Math.round(m);return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')};
+const kmText=k=>k<10?zahl(k,1)+' km':zahl(k)+' km';
+const HIMMEL=['N','NO','O','SO','S','SW','W','NW'],himmel=w=>HIMMEL[Math.round(w/45)%8];
+const el=(tag,eig={},...kinder)=>{const e=Object.assign(document.createElement(tag),eig);e.append(...kinder);return e};
+const an=id=>$(id).getAttribute('aria-pressed')==='true';
+const leer={type:'FeatureCollection',features:[]};
+const inFlaeche=(x,y,f)=>f.some(p=>imRing(x,y,p[0])&&!p.slice(1).some(l=>imRing(x,y,l)));
+
+let schluessel=merke.lies('frei.tomtom')||'';          // freiwillig, für Verkehr auf allen Straßen
+let karte=null,bereit=false,startMarke=null,zielMarke=null,popup=null;
+let start=null,zielort=null;                           // {lng,lat,name}
+let route=null;                                        // {min,uebl,km,linie,baender,spitze,staus,zeit}
+let T=Math.min(MAX,Math.max(1,Math.round(+merke.lies('iso.min'))||30));
+let anZiel=false;                                      // Regler steht auf der Fahrzeit zum Ziel
+let iso=new Map(),fernbild=new Map(),nahbild=new Map(),feld=null,eichung=1.04;
+let staudaten=null,stauLauf=null;                      // {zeit,alle} der Autobahn GmbH
+let gezeigt=null;                                      // {T,flaechen,fertig,zeit,plus,fahrten}
+let lauf=0,abbruch=new AbortController(),offen=0,wartet=false,fehler='',autoZoom=true,letzterAbruf=0;
+beiWarten=w=>{if(w!==wartet){wartet=w;anzeige()}};
 /* ---------- Rechnen ---------- */
 async function arbeite(fn){
   offen++;anzeige();
   try{return await fn()}
-  catch(e){if(e.name!=='AbortError'){fehler=e.message;if(e.status===401)zeigeEinrichten(e.message);if(e.status===undefined)console.error(e)}}
-  finally{offen--;anzeige()}
+  catch(e){if(e.name!=='AbortError'){fehler=e.message;if(e.status===undefined){fehler='Da ist etwas schiefgegangen. Bitte neu laden.';console.error(e)}}}
+  finally{offen--;if(!offen)wartet=false;anzeige()}
 }
-/* Grundlinien von 5 bis 60 min; bei neuem Start oder neuem Verkehrsstand */
+const naechste=t=>[...STUFEN].sort((a,b)=>Math.abs(a-t)-Math.abs(b-t))[0];
+
+/* Grundlinien ohne Verkehr: ändern sich nicht, also nur einmal je Startpunkt. Die eingestellte Zeit kommt zuerst */
 async function grundlinien(){
-  const ort=start,signal=abbruch.signal,neu=new Map();letzterAbruf=Date.now();
-  const e=await Promise.allSettled([0,4,8].map(async i=>{
-    const g=STUFEN.slice(i,i+4),m=await holeIso(g,ort,signal);
-    if(ort!==start)return;
-    for(const [s,f] of m)neu.set(s,{flaechen:f,zeit:Date.now()});
-    if(!gezeigt?.fertig&&T<=60&&g.includes(naechste(T))){for(const [s,f] of neu)iso.set(s,f);zeichneJetzt();einpassen()}
-  }));
+  const ort=start,signal=abbruch.signal,erst=[...new Set([T<=60?T:60,60,30,15,45])].slice(0,4),rest=STUFEN.filter(s=>!erst.includes(s)),gruppen=[erst];
+  while(rest.length)gruppen.push(rest.splice(0,4));
+  const nimm=async g=>{
+    const m=await linienNah(ort,g,signal);if(ort!==start)return;
+    for(const [s,f] of m)iso.set(s,f);
+    if(!gezeigt?.fertig){zeichneJetzt();einpassen()}
+    stufenZeichnen();
+  };
+  await nimm(gruppen[0]);
   if(ort!==start)return;
-  const f=e.find(x=>x.status==='rejected')?.reason;
-  if(!f){iso=neu;fernbild.clear();if(feld)feld.delta=null}else for(const [s,x] of neu)iso.set(s,x);
-  stufenZeichnen();
-  if(!gezeigt?.fertig&&iso.size){zeichneJetzt();einpassen()}
-  if(f)throw f;
-  if(!iso.size)throw hinweisFehler('Von hier gibt es keine erreichbare Straße. Startpunkt verschieben.');
+  if(!iso.size)throw dienstFehler(-1,'Von hier gibt es keine erreichbare Straße. Startpunkt verschieben.');
+  for(const g of gruppen.slice(1))arbeite(()=>nimm(g));   // der Rest kommt nebenher
+}
+/* Staumeldungen höchstens alle zehn Minuten neu holen */
+function staus(neu){
+  if(stauLauf)return stauLauf;
+  if(staudaten&&!neu&&Date.now()-staudaten.zeit<6e5)return Promise.resolve(staudaten);
+  return stauLauf=bahnMeldungen().then(d=>{staudaten=d;stauZeichnen();return d}).catch(()=>staudaten&&Date.now()-staudaten.zeit<18e5?staudaten:null).finally(()=>{stauLauf=null});
+}
+/* Je Richtung der äußerste Punkt der Linie: dort endet meist eine schnelle Straße */
+function randpunkte(flaechen,n){
+  const o=[start.lng,start.lat],r=flaechen.map(f=>f[0]).sort((a,b)=>Math.abs(ringFlaeche(b))-Math.abs(ringFlaeche(a)))[0]||[],aus=[];
+  for(const p of r){const w=richtung(o,p),i=Math.floor(w/360*n)%n,km=luftlinie(o,p);if(!aus[i]||km>aus[i].km)aus[i]={ort:p,w,km}}
+  return aus.filter(Boolean);
+}
+/* Staus, die Zeit kosten und im Umkreis liegen, die längsten zuerst */
+const wichtig=(d,gilt,max)=>(d?.alle||[]).filter(s=>s.min>=2&&s.linie.length>1&&gilt(s)).sort((a,b)=>b.min-a.min).slice(0,max);
+let hinweisTomtom='';
+const nahwerte=new Map();
+/* Mit TomTom: Zeitverlust je Richtung aus bis zu 18 Vergleichsfahrten [{ort,w,min,km}], min = Fahrzeit ohne Verkehr */
+async function ueberTomtom(punkte,signal){
+  if(!schluessel)return null;
+  try{
+    const wahl=punkte.length>18?[...Array(18)].map((_,i)=>punkte[Math.floor(i*punkte.length/18)]):punkte;
+    const m=(await Promise.all(wahl.map(p=>routeTomtom([start.lng,start.lat],p.ort,schluessel,true,signal).catch(e=>{if(e.status===-1)return null;throw e})))).map((r,i)=>r&&{...wahl[i],live:r.min,strecke:r.km}).filter(Boolean);
+    if(!m.length)return null;
+    hinweisTomtom='';
+    return {quelle:'tomtom',zeit:Date.now(),anzahl:0,werte:verteile(m.map(p=>[p.w/5,Math.max(-.35*p.min,p.live-p.min)])),fahrten:m.map(p=>({w:p.w,min:p.live,km:p.strecke}))};
+  }catch(e){if(e.name==='AbortError')throw e;hinweisTomtom=e.message;return null}
+}
+/* Eine Messung für alle Zeiten bis 60 min: Fahrzeiten zu je 30 Punkten auf den Linien 15, 30 und 60 min.
+   Sie zeigt, welche Richtung hinter welchem Stau liegt, und eicht OSRM an Valhalla (zwei Rechner, zwei Maßstäbe) */
+const MESSLINIEN=[15,30,60];
+async function grundmessung(ort,signal){
+  const d=schluessel&&!hinweisTomtom?null:await staus(false),zeit=d?d.zeit:0;
+  if(ort.messung?.zeit!==zeit)ort.messung={zeit,lauf:(async()=>{
+    const o=[ort.lng,ort.lat],p=MESSLINIEN.flatMap(t=>iso.has(t)?randpunkte(iso.get(t),30).map(x=>({...x,t})):[]);
+    const st=iso.has(60)?wichtig(d,s=>inFlaeche(...s.linie[0],iso.get(60)),TABELLE-p.length):[];
+    if(!p.length)return {zeit:0,punkte:[]};
+    const m=await tabelle(o,p.map(x=>x.ort),st,signal),q=m.map((x,i)=>p[i].t===60?60/x.min:0).filter(x=>x>.7&&x<1.5).sort((a,b)=>a-b);
+    if(q.length>5)eichung=q[q.length>>1];
+    return {zeit,punkte:p.map((x,i)=>({...x,auf:m[i].auf}))};
+  })()};
+  const ich=ort.messung;
+  return ich.lauf.catch(e=>{if(ort.messung===ich)ort.messung=null;throw e});
+}
+/* Zeitverlust je Richtung für eine Linie bis 60 min. Hinter dem Stau zählt er ganz, kurz davor nur zum Teil */
+async function nahVerkehr(t,grund,ort,signal){
+  const tt=await ueberTomtom(randpunkte(grund,24).map(p=>({...p,min:t})),signal);
+  if(tt)return tt;
+  const aus={quelle:'bahn',zeit:0,anzahl:0,werte:new Float64Array(NW)};
+  try{
+    const m=await grundmessung(ort,signal),linie=MESSLINIEN.find(s=>s>=t),p=m.punkte.filter(x=>x.t===linie);
+    if(!p.length)return aus;
+    return {...aus,zeit:m.zeit,anzahl:wichtig(staudaten,s=>inFlaeche(...s.linie[0],grund),99).length,
+      werte:verteile(p.map(x=>[x.w/5,x.auf.reduce((v,a)=>v+Math.max(0,Math.min(a.s.min,t-a.ab*eichung)),0)]))};
+  }catch(e){if(e.name==='AbortError')throw e;return aus}
+}
+/* Bis 60 min: fertige Linie dort nach innen rücken, wo Verkehr Zeit kostet */
+function verschiebe(flaechen,t,werte){
+  if(werte.every(v=>Math.abs(v)<.3))return flaechen;
+  const o=[start.lng,start.lat];
+  return flaechen.map(f=>f.map(r=>r.map(p=>{
+    const w=richtung(o,p)/5,i=Math.floor(w),v=werte[i%NW]+(werte[(i+1)%NW]-werte[i%NW])*(w-i);
+    return Math.abs(v)<.05?p:ziel(start,w*5,luftlinie(o,p)*Math.max(.25,(t-v)/t))})));
 }
 /* Genaue Linie für die eingestellte Minute */
 async function genau(still=false){
   if(!start||!bereit||zieht)return;
-  const id=++lauf,t=T,ort=start,signal=abbruch.signal;
+  const id=++lauf,t=T,ort=start,signal=abbruch.signal,gilt=()=>id===lauf&&ort===start;
   await arbeite(async()=>{
     if(t<=60){
       if(!iso.has(t)){
-        const g=[t-1,t,t+1,t+2].filter(s=>s>0&&s<=60&&!iso.has(s)),m=await holeIso(g,ort,signal);
-        if(ort!==start)return;
-        for(const [s,f] of m)iso.set(s,{flaechen:f,zeit:Date.now()});
+        const m=await linienNah(ort,[t-1,t,t+1,t+2].filter(s=>s>0&&s<=60&&!iso.has(s)),signal);
+        if(ort!==start)return;for(const [s,f] of m)iso.set(s,f);
       }
-    }else if(!fernbild.has(t))await fern(t,id,ort,signal);
-    if(id!==lauf||ort!==start)return;
+      const grund=iso.get(t);if(!gilt()||!grund)return;
+      if(!nahbild.has(t)){
+        zeige({T:t,flaechen:grund,fertig:true,zeit:null});einpassen();anzeige();
+        const a=await nahVerkehr(t,grund,ort,signal);
+        if(ort!==start)return;
+        nahwerte.set(t,a.werte);
+        nahbild.set(t,{flaechen:verschiebe(grund,t,a.werte),zeit:a.zeit,quelle:a.quelle,anzahl:a.anzahl,plus:Math.max(0,...a.werte),fahrten:a.fahrten});
+      }
+    }else if(!fernbild.has(t))await fern(t,gilt,ort,signal);
+    if(!gilt())return;
     zeichneJetzt();einpassen();
   });
-  if(id!==lauf||ort!==start||!gezeigt?.fertig)return;
+  if(!gilt()||!gezeigt?.fertig)return;
   if(an('orte')&&!(still===true&&treffer.length&&orteT===T))arbeite(()=>sucheOrte(false));
   if(!$('infofeld').hidden)arbeite(tempoMessen);
 }
-/* Über 60 min: Zeitfeld messen, grob -> Verkehr abgleichen -> fein */
-async function fern(t,id,ort,signal){
-  const f=feld?.start===ort?feld:(feld=neuesFeld(ort)),gilt=()=>id===lauf&&ort===start;
-  const stufe=async(s,runden)=>{
-    for(let n=0;n<runden;n++){
-      const l=feldLuecken(f,feldWerte(f,t),t,s);
-      if(!l.length)break;
-      const orte=l.map(k=>feldOrt(f,k)),m=await messe(orte,'ueblich',signal);
+/* Über 60 min: Zeitfeld messen. Erst ein Fächer in alle Richtungen, dann dicht an der Linie nachmessen */
+const RUNDEN=4;
+async function fern(t,gilt,ort,signal){
+  const von=[ort.lng,ort.lat],d=schluessel&&!hinweisTomtom?null:await staus(false),stand=d?.zeit||0;
+  const f=feld?.start===ort&&feld.stand===stand?feld:(feld=Object.assign(neuesFeld(ort),{stand}));
+  const st=wichtig(d,s=>luftlinie(von,s.linie[0])<t/60*110,8);
+  const linie=()=>feldLinie(f,feldWerte(f,t),t);
+  try{
+    await grundmessung(ort,signal);if(!gilt())return;
+    for(let n=0;n<RUNDEN;n++){
+      const l=feldAuswahl(f,feldWerte(f,t),t,TABELLE-st.length);
+      if(!l.length||n>2&&l.length<12)break;
+      const orte=l.map(k=>feldOrt(f,k)),m=await tabelle(von,orte,st,signal);
       m.forEach((p,i)=>{ // Liegt die nächste Straße weit weg (Meer, Hochgebirge), zählt der Punkt als nicht erreichbar
         const weit=luftlinie(orte[i],p.ort)>.6*zelleKm(ringKm(l[i]%NR));
-        f.punkte.set(l[i],{t:weit?Infinity:p.min,km:p.km,ort:orte[i]})});
-      if(!gilt())return false;
-      zeige({T:t,flaechen:feldLinie(f,feldWerte(f,t),t),fertig:false});
-    }
-    return true;
-  };
-  if(!await stufe(2,8))return;
-  if(!f.delta||Math.abs(t/f.delta.T-1)>.25){
-    // 27 Vergleichsfahrten zu Punkten nahe der Linie, jeweils mit und ohne aktuellen Verkehr
-    const nah=new Map();
-    for(const [k,p] of f.punkte)if(p.t<Infinity){const i=Math.floor(k/NR),a=Math.abs(p.t-t);if(!nah.has(i)||a<nah.get(i).a)nah.set(i,{i,a,p})}
-    const alle=[...nah.values()].sort((x,y)=>x.i-y.i),n=Math.min(27,alle.length),wahl=[...Array(n)].map((_,q)=>alle[Math.floor(q*alle.length/n)]);
-    try{
-      const m=await messe(wahl.map(w=>w.p.ort),'verkehr',signal),ok=wahl.map((w,q)=>({...w,m:m[q]})).filter(w=>w.m.min<Infinity);
+        f.punkte.set(l[i],{t:weit?Infinity:p.min*eichung,plus:p.plus,km:p.km,ort:orte[i]})});
       if(!gilt())return;
-      f.delta={T:t,zeit:Date.now(),werte:verteile(ok.map(w=>[w.i,Math.max(-.3*t,Math.min(t,w.m.min-w.p.t))])),fahrten:ok.map(w=>({w:w.i*360/NW,min:w.m.min,km:w.m.km}))};
-    }catch(e){if(e.name==='AbortError')throw e;if(!gilt())return;f.delta={T:t,zeit:0,werte:new Float64Array(NW),fahrten:wahl.map(w=>({w:w.i*360/NW,min:w.p.t,km:w.p.km}))}}
-    if(!await stufe(2,4))return;
+      if(schluessel&&(!f.delta||Math.abs(t/f.delta.T-1)>.25)){
+        const a=await ueberTomtom(anDerLinie(f,t).map(x=>({ort:x.p.ort,w:x.i*5,min:x.p.t,km:x.p.km})),signal);
+        if(!gilt())return;
+        if(a)f.delta={T:t,...a};
+      }
+      if(n<RUNDEN-1)zeige({T:t,flaechen:linie(),fertig:false});
+    }
+  }catch(e){
+    if(e.name==='AbortError'||e.status===-1)throw e;
+    return ersatzlinie(t,gilt,ort,signal);
   }
-  if(!await stufe(1,4))return;
-  const fl=feldLinie(f,feldWerte(f,t),t);
-  if(!fl.length)throw hinweisFehler('Für diese Zeit liegt keine Fläche vor.');
-  fernbild.set(t,{flaechen:fl,zeit:f.delta.zeit});
+  const fl=linie();
+  if(!fl.length)throw dienstFehler(-1,'Für diese Zeit liegt keine Fläche vor.');
+  const rand=anDerLinie(f,t),tt=f.delta;
+  fernbild.set(t,tt?{flaechen:fl,zeit:tt.zeit,quelle:'tomtom',anzahl:0,plus:Math.max(0,...tt.werte),fahrten:tt.fahrten,bei:tt.T}
+    :{flaechen:fl,zeit:stand,quelle:'bahn',anzahl:wichtig(d,s=>inFlaeche(...s.linie[0],fl),99).length,plus:Math.max(0,...rand.map(x=>x.p.plus)),fahrten:rand.map(x=>({w:x.i*5,min:x.p.t+x.p.plus,km:x.p.km}))});
 }
-const naechste=t=>[...STUFEN].sort((a,b)=>Math.abs(a-t)-Math.abs(b-t))[0];
+/* Je Richtung der gemessene Punkt, der der Linie am nächsten liegt */
+function anDerLinie(f,t){
+  const nah=new Map();
+  for(const [k,p] of f.punkte)if(p.t<Infinity){const i=Math.floor(k/NR),a=Math.abs(p.t+p.plus-t);if(!nah.has(i)||a<nah.get(i).a)nah.set(i,{i,a,p})}
+  return [...nah.values()].sort((x,y)=>x.i-y.i);
+}
+/* Fällt OSRM aus: 18 einzelne Routen über Valhalla, dafür nur eine grobe Linie */
+async function ersatzlinie(t,gilt,ort,signal){
+  const von=[ort.lng,ort.lat],erg=[];
+  await Promise.all([...Array(18)].map(async(_,i)=>{
+    const w=i*20,km=t/60*68,p=ziel(ort,w,km);
+    const r=await routeNah(von,p,true,signal).catch(e=>{if(e.status===-1)return null;throw e});
+    if(!r||!gilt())return;
+    const weg=luftlinie(von,p);erg.push({w,km:Math.min(weg*t/r.min,weg*2),fahrt:{w,min:r.min,km:r.km}});
+    if(erg.length>=6&&erg.length%3===0)zeige({T:t,flaechen:[[ersatzring(ort,erg)]],fertig:false});
+  }));
+  if(!gilt())return;
+  if(erg.length<5)throw dienstFehler(-1,'Für diese Zeit liegt keine Fläche vor.');
+  fernbild.set(t,{flaechen:[[ersatzring(ort,erg)]],zeit:0,quelle:'ersatz',anzahl:0,plus:0,fahrten:erg.map(e=>e.fahrt),grob:true});
+}
+const ersatzring=(ort,erg)=>glatt([...erg].sort((a,b)=>b.w-a.w).map(e=>ziel(ort,e.w,e.km)));
 
-/* Neuer Verkehrsstand: alles Zeitabhängige neu holen */
+/* Neuer Verkehrsstand: nur die Verkehrsdaten neu holen, die Grundlinien bleiben */
 function aktualisiere(selbst){
   if(!start||!bereit)return;
-  fehler='';lauf++;
+  fehler='';lauf++;letzterAbruf=Date.now();
   arbeite(async()=>{
+    if(!schluessel)await staus(true);
+    nahbild.clear();for(const [k,b] of fernbild)if(!b.grob||!selbst)fernbild.delete(k);if(feld)feld.delta=null;
+    if(!iso.size)await grundlinien();
     if(zielort)await routeRechnen(false);
-    await grundlinien();
   }).then(()=>genau(selbst===true));
+}
+/* Fahrzeit und Weg zu einem Punkt, mit aktuellem Verkehr */
+async function wegzeit(a,b,signal){
+  if(schluessel)try{
+    const [t,v]=await Promise.all([routeTomtom(a,b,schluessel,false,signal),routeNah(a,b,false,signal).catch(e=>{if(e.name==='AbortError')throw e;return null})]);
+    return {...t,baender:v?.baender||[0,0,0,0,0],spitze:v?.spitze||0,staus:[],zeit:Date.now(),quelle:'tomtom'};
+  }catch(e){if(e.name==='AbortError'||e.status===-1)throw e;hinweisTomtom=e.message}
+  const [r,d]=await Promise.all([routeNah(a,b,false,signal),staus(false)]),s=d?stausAufRoute(r.linie.coordinates,d.alle):[];
+  return {...r,uebl:d?r.min:null,min:r.min+s.reduce((v,x)=>v+x.min,0),staus:s,zeit:d?.zeit||0,quelle:'bahn'};
 }
 async function routeRechnen(uebernehmen){
   const a=start,b=zielort;if(!a||!b)return;
-  const r=await holeRoute(a,b,abbruch.signal);
+  const r=await wegzeit([a.lng,a.lat],[b.lng,b.lat],abbruch.signal);
   if(a!==start||b!==zielort)return;
   route=r;routeZeichnen();
   if(uebernehmen||anZiel){
     anZiel=true;T=Math.min(MAX,Math.max(1,Math.round(r.min)));merke.setz('iso.min',T);
     if(uebernehmen)fenster=[0,1];
     reglerZeichnen();
-    if(r.min>MAX)throw hinweisFehler('Das Ziel ist mehr als 24 h entfernt. So weit reicht der Regler nicht.');
+    if(r.min>MAX)throw dienstFehler(-1,'Das Ziel ist mehr als 24 h entfernt. So weit reicht der Regler nicht.');
   }
 }
 
@@ -540,16 +768,16 @@ function zeige(bild){
 /* Bestes Bild für die eingestellte Zeit: genau, sonst nächste Linie, sonst Schätzung */
 function zeichneJetzt(){
   if(!start)return zeige(null);
-  const da=T<=60?iso.get(T):fernbild.get(T);
+  const da=(T<=60?nahbild:fernbild).get(T)||(T<=60&&iso.has(T)?{flaechen:iso.get(T),zeit:null}:null);
   if(da)zeige({T,...da,fertig:true});
   else if(T<=60){
     const k=[...iso.keys()].sort((a,b)=>Math.abs(a-T)-Math.abs(b-T))[0];
-    zeige(k?{T,flaechen:iso.get(k).flaechen,fertig:false}:null);
+    zeige(k?{T,flaechen:iso.get(k),fertig:false}:null);
   }else zeige({T,flaechen:schaetzung(),fertig:false});
   anzeige();
 }
 function schaetzung(){
-  let t0=60,b=iso.get(60);
+  let t0=60,b=iso.has(60)?{flaechen:iso.get(60)}:null;
   for(const [t,x] of fernbild)if(!b||Math.abs(Math.log(t/T))<Math.abs(Math.log(t0/T))){t0=t;b=x}
   if(!b)return [];
   const r=b.flaechen.map(p=>p[0]).sort((x,y)=>Math.abs(ringFlaeche(y))-Math.abs(ringFlaeche(x)))[0],n=Math.ceil(r.length/180),o=[start.lng,start.lat];
@@ -558,44 +786,56 @@ function schaetzung(){
 }
 function stufenZeichnen(){
   if(!bereit)return;
-  karte.getSource('stufen').setData({...leer,features:STUFEN.filter(s=>iso.has(s)).map(m=>({type:'Feature',properties:{m},geometry:{type:'MultiPolygon',coordinates:iso.get(m).flaechen}}))});
+  karte.getSource('stufen').setData({...leer,features:STUFEN.filter(s=>iso.has(s)).map(m=>({type:'Feature',properties:{m},geometry:{type:'MultiPolygon',coordinates:iso.get(m)}}))});
   stufenFilter();
 }
 function stufenFilter(){if(bereit)karte.setFilter('stufen',['all',['<',['get','m'],T],['==',['%',['get','m'],T>60?15:5],0]])}
 function routeZeichnen(){if(bereit)karte.getSource('route').setData(route?{type:'Feature',properties:{},geometry:route.linie}:leer)}
 
-const farbe=()=>dunkel.matches?{linie:'#6aa8ff',rand:'#07132b',schleier:'#000000',deck:.5,route:'#ffffff',routeRand:'#11151a'}:{linie:'#0050f0',rand:'#ffffff',schleier:'#3c4654',deck:.34,route:'#11151a',routeRand:'#ffffff'};
-function ebenen(){
-  const f=farbe(),rund={'line-cap':'round','line-join':'round'},hell={'line-emissive-strength':1};
-  const breite=(a,b)=>['match',['get','class'],['motorway','trunk'],a,b];
-  const stau=['case',['==',['get','closed'],'yes'],'#5b0a14',['match',['get','congestion'],'low','#27a35a','moderate','#f5a300','heavy','#e63e1c','severe','#96101f','#27a35a']];
-  const v={'line-color':stau,...hell,
-    'line-width':['interpolate',['linear'],['zoom'],6,breite(1.2,.7),10,breite(2.4,1.4),14,breite(5,3),18,breite(12,8)],
-    'line-offset':['interpolate',['linear'],['zoom'],6,breite(.8,.4),10,breite(1.6,1),14,breite(4,2.5),18,breite(10,7)]};
-  karte.addSource('verkehr',{type:'vector',url:'mapbox://mapbox.mapbox-traffic-v1'});
-  karte.addSource('orte',{type:'vector',url:'mapbox://mapbox.mapbox-streets-v8'});
-  for(const s of ['iso','aussen','stufen','route'])karte.addSource(s,{type:'geojson',data:leer});
-  const gross=['match',['get','class'],['motorway','motorway_link','trunk','trunk_link','primary','primary_link'],true,false];
-  const lege=(id,slot,source,layout,paint,mehr={})=>karte.addLayer({id,slot,type:'line',source,layout,paint,...mehr});
-  lege('verkehr-gross','middle','verkehr',rund,v,{'source-layer':'traffic',filter:gross});
-  lege('verkehr-klein','middle','verkehr',{...rund},v,{'source-layer':'traffic',minzoom:10.5,filter:['!',gross]});
-  karte.addLayer({id:'aussen',slot:'middle',type:'fill',source:'aussen',paint:{'fill-color':f.schleier,'fill-opacity':f.deck,'fill-emissive-strength':1,'fill-antialias':false}});
-  lege('route-rand','middle','route',rund,{'line-color':f.routeRand,'line-width':7,...hell});
-  lege('route','middle','route',rund,{'line-color':f.route,'line-width':3.5,...hell});
-  lege('stufen','top','stufen',{'line-join':'round',visibility:'none'},{'line-color':f.linie,'line-width':1.5,'line-opacity':.75,...hell});
-  lege('iso-rand','top','iso',{'line-join':'round'},{'line-color':f.rand,'line-width':7.5,...hell},{filter:['==',['get','v'],0]});
-  lege('iso-linie','top','iso',{'line-join':'round'},{'line-color':f.linie,'line-width':4,...hell},{filter:['==',['get','v'],0]});
-  lege('iso-vorschau','top','iso',{'line-join':'round'},{'line-color':f.linie,'line-width':3,'line-dasharray':[2,1.5],...hell},{filter:['==',['get','v'],1]});
-  // Unsichtbar: hält die Ortsnamen der Karte für die Suche „gleich weit weg“ bereit
-  karte.addLayer({id:'orte-daten',slot:'top',type:'circle',source:'orte','source-layer':'place_label',filter:['==',['get','class'],'settlement'],layout:{visibility:'none'},paint:{'circle-radius':1,'circle-opacity':0}});
-}
-function farben(){
+function stauZeichnen(){
   if(!bereit)return;
-  const f=farbe(),p=(e,k,w)=>karte.setPaintProperty(e,k,w);
-  karte.setConfigProperty('basemap','lightPreset',dunkel.matches?'night':'day');
-  p('aussen','fill-color',f.schleier);p('aussen','fill-opacity',f.deck);p('iso-rand','line-color',f.rand);
-  for(const l of ['iso-linie','iso-vorschau','stufen'])p(l,'line-color',f.linie);
-  p('route','line-color',f.route);p('route-rand','line-color',f.routeRand);
+  karte.getSource('stau').setData({...leer,features:schluessel||!staudaten?[]:staudaten.alle.map((s,i)=>({type:'Feature',properties:{i,min:s.min,zu:s.gesperrt?1:0},
+    geometry:s.linie.length>1?{type:'LineString',coordinates:s.linie}:{type:'Point',coordinates:s.linie[0]}}))});
+}
+
+const farbe=()=>dunkel.matches?{linie:'#6aa8ff',rand:'#07132b',schleier:'#000000',deck:.5,route:'#ffffff',routeRand:'#11151a'}:{linie:'#0050f0',rand:'#ffffff',schleier:'#3c4654',deck:.34,route:'#11151a',routeRand:'#ffffff'};
+/* Kartenstil von OpenFreeMap: deutsche Namen, ohne 3D-Häuser, Geschäfte und Einbahnpfeile */
+let vorNamen;
+async function stil(){
+  const r=await frage(STIL+(dunkel.matches?'dark':'liberty'),null,20000);
+  if(!r.ok)throw dienstFehler(r.status,'Die Karte antwortet nicht. Internet prüfen und neu laden.');
+  const s=r.d;
+  s.layers=s.layers.filter(l=>l.type!=='fill-extrusion'&&!/^poi_|one_?way/.test(l.id));
+  for(const l of s.layers){const f=l.layout?.['text-field'];if(f&&JSON.stringify(f).includes('name:latin'))l.layout['text-field']=['coalesce',['get','name:de'],['get','name:latin'],['get','name']]}
+  let i=s.layers.length-1;while(i>=0&&s.layers[i].type==='symbol')i--;
+  vorNamen=s.layers[i+1]?.id;
+  return s;
+}
+function ebenen(){
+  const f=farbe(),rund={'line-cap':'round','line-join':'round'},glatte={'line-join':'round'},ist=(k,w)=>['==',['get',k],w];
+  if(schluessel)karte.addSource('fluss',{type:'raster',tiles:[`${TOMTOM}/traffic/map/4/tile/flow/relative0${dunkel.matches?'-dark':''}/{z}/{x}/{y}.png?tileSize=512&key=${encodeURIComponent(schluessel)}`],tileSize:512,maxzoom:18,attribution:'Verkehr © TomTom'});
+  for(const s of ['stau','iso','aussen','stufen','route'])karte.addSource(s,{type:'geojson',data:leer});
+  const lege=e=>karte.addLayer(e,vorNamen),linie=(id,source,layout,paint,mehr={})=>lege({id,type:'line',source,layout,paint,...mehr});
+  if(schluessel)lege({id:'fluss',type:'raster',source:'fluss'});
+  const breit=(a,b,c)=>['interpolate',['linear'],['zoom'],5,a,10,b,15,c],stau=['case',ist('zu',1),'#5b0a14',['>=',['get','min'],10],'#96101f',['>=',['get','min'],1],'#e63e1c','#f5a300'];
+  linie('stau-rand','stau',rund,{'line-color':'#ffffff','line-width':breit(4,8,14)},{filter:['==',['geometry-type'],'LineString']});
+  linie('stau-linie','stau',rund,{'line-color':stau,'line-width':breit(2.5,5,10)},{filter:['==',['geometry-type'],'LineString']});
+  lege({id:'stau-punkt',type:'circle',source:'stau',filter:['==',['geometry-type'],'Point'],paint:{'circle-radius':breit(3,5,8),'circle-color':stau,'circle-stroke-width':2,'circle-stroke-color':'#ffffff'}});
+  lege({id:'aussen',type:'fill',source:'aussen',paint:{'fill-color':f.schleier,'fill-opacity':f.deck,'fill-antialias':false}});
+  linie('route-rand','route',rund,{'line-color':f.routeRand,'line-width':7});
+  linie('route','route',rund,{'line-color':f.route,'line-width':3.5});
+  linie('stufen','stufen',{...glatte,visibility:an('innen')?'visible':'none'},{'line-color':f.linie,'line-width':1.5,'line-opacity':.75});
+  linie('iso-rand','iso',glatte,{'line-color':f.rand,'line-width':7.5},{filter:ist('v',0)});
+  linie('iso-linie','iso',glatte,{'line-color':f.linie,'line-width':4},{filter:ist('v',0)});
+  linie('iso-vorschau','iso',glatte,{'line-color':f.linie,'line-width':3,'line-dasharray':[2,1.5]},{filter:ist('v',1)});
+}
+/* Nach dem Laden oder Wechsel des Kartenstils alles wieder einzeichnen */
+function einzeichnen(){
+  bereit=true;ebenen();schalteVerkehr();stauZeichnen();stufenZeichnen();routeZeichnen();zeige(gezeigt);
+}
+async function stilWechsel(){
+  if(!karte)return;
+  try{const s=await stil();bereit=false;karte.setStyle(s,{diff:false});karte.once('style.load',einzeichnen)}catch{}
 }
 function einpassen(ms=700){
   const f=gezeigt?.flaechen;
@@ -718,6 +958,12 @@ function nachRechnen(ms){clearTimeout(rechenUhr);rechenUhr=setTimeout(genau,ms)}
 }
 
 /* ---------- Anzeige ---------- */
+function verkehrText(b){
+  if(b.zeit===null)return offen?'Verkehr wird abgefragt …':'ohne aktuellen Verkehr';
+  if(!b.zeit)return b.grob?'Grobe Linie, ohne aktuellen Verkehr':'ohne aktuellen Verkehr';
+  if(b.quelle==='tomtom')return `Verkehr von ${uhr(b.zeit)} Uhr`;
+  return (b.anzahl?`${b.anzahl===1?'1 Autobahnstau':b.anzahl+' Autobahnstaus'} im Gebiet${b.plus>=1?', bis +'+Math.round(b.plus)+' min':''}`:'Kein Autobahnstau im Gebiet')+` · ${uhr(b.zeit)} Uhr`;
+}
 function anzeige(){
   const s=$('stand'),da=gezeigt?.fertig&&gezeigt.T===T;
   s.className=fehler?'fehler':'';
@@ -725,9 +971,8 @@ function anzeige(){
   if(fehler)t=fehler;
   else if(!start)t=zielort?'Jetzt noch den Startpunkt wählen':'Startpunkt: auf die Karte tippen oder Standort nutzen';
   else if(zieht){const k=raster(T);t=k===1?'Feinste Stufe: 1-min-Schritte':`Grob: ${k}-min-Schritte. Kurz halten macht es feiner`}
-  else if(wartet)t='Mapbox-Limit je Minute erreicht, es geht gleich weiter …';
-  else if(!da)t=offen?(T>60?'Lange Fahrt: Fahrzeiten werden gemessen …':'Fahrzeiten werden berechnet …'):'';
-  else t=(route?`${zielort.name}: ${dauerText(route.min)}, ${kmText(route.km)} · `:'')+(gezeigt.zeit?`Verkehr von ${uhr(gezeigt.zeit)} Uhr`:'ohne aktuellen Verkehr');
+  else if(!da)t=wartet?'Der freie Rechendienst braucht gerade länger, kurz Geduld …':offen?(T>60?'Lange Fahrt: Fahrzeiten werden gemessen …':'Fahrzeiten werden berechnet …'):'';
+  else t=(route?`${zielort.name}: ${dauerText(route.min)}, ${kmText(route.km)} · `:'')+verkehrText(gezeigt);
   if(s.textContent!==t)s.textContent=t;
   $('panel').classList.toggle('laedt',offen>0);
   $('neu').hidden=!start;$('alles').hidden=autoZoom||!gezeigt;$('zielweg').hidden=!zielort;
@@ -740,23 +985,23 @@ function neueFahrt(){
   ortePruefen(true);
 }
 function setzeStart(ort){
-  neueFahrt();start=ort;iso=new Map();fernbild=new Map();feld=null;route=null;gezeigt=null;
+  neueFahrt();start=ort;iso=new Map();fernbild=new Map();nahbild=new Map();feld=null;eichung=1.04;route=null;letzterAbruf=Date.now();staus(false);gezeigt=null;
   $('q').value=ort.name;routeZeichnen();zeige(null);stufenZeichnen();
   if(!startMarke){
-    startMarke=new mapboxgl.Marker({element:el('div',{className:'start',ariaLabel:'Startpunkt'}),draggable:true}).setLngLat([ort.lng,ort.lat]).addTo(karte);
+    startMarke=new maplibregl.Marker({element:el('div',{className:'start',ariaLabel:'Startpunkt'}),draggable:true}).setLngLat([ort.lng,ort.lat]).addTo(karte);
     startMarke.on('dragend',()=>{const p=startMarke.getLngLat();setzeStart({lng:p.lng,lat:p.lat,name:PUNKT})});
   }else startMarke.setLngLat([ort.lng,ort.lat]);
   karte.easeTo({center:[ort.lng,ort.lat],zoom:Math.max(karte.getZoom(),9),duration:ruhig.matches?0:500});
   if(ort.name===PUNKT)benenne(ort,()=>{if(start===ort)$('q').value=ort.name});
   arbeite(async()=>{
     if(zielort)await routeRechnen(true).catch(e=>{if(e.name==='AbortError')throw e;fehler=e.message});
-    await grundlinien();
+    if(ort===start)await grundlinien();
   }).then(genau);
 }
 function setzeZiel(ort){
   popup?.remove();fehler='';autoZoom=true;zielort=ort;route=null;routeZeichnen();lauf++;$('z').value=ort.name;
   if(!zielMarke){
-    zielMarke=new mapboxgl.Marker({element:el('div',{className:'zielmarke',ariaLabel:'Ziel'}),draggable:true}).setLngLat([ort.lng,ort.lat]).addTo(karte);
+    zielMarke=new maplibregl.Marker({element:el('div',{className:'zielmarke',ariaLabel:'Ziel'}),draggable:true}).setLngLat([ort.lng,ort.lat]).addTo(karte);
     zielMarke.on('dragend',()=>{const p=zielMarke.getLngLat();setzeZiel({lng:p.lng,lat:p.lat,name:PUNKT})});
   }else zielMarke.setLngLat([ort.lng,ort.lat]);
   if(ort.name===PUNKT)benenne(ort,()=>{if(zielort===ort){$('z').value=ort.name;anzeige();ortePruefen(false)}});
@@ -770,63 +1015,81 @@ function loescheZiel(){
 }
 const PUNKT='Punkt auf der Karte';
 async function benenne(ort,fertig){
-  try{
-    const p=(await hole('/search/geocode/v6/reverse',{longitude:ort.lng,latitude:ort.lat,language:'de'})).features?.[0]?.properties;
-    const stadt=p?.context?.place?.name,n=p&&[p.name,stadt!==p.name&&stadt].filter(Boolean).join(', ');
-    if(n){ort.name=n;fertig();anzeige()}
-  }catch{}
+  try{const n=await ortsname(ort.lng,ort.lat);if(n){ort.name=n;fertig();anzeige()}}catch{}
+}
+/* Der Weg zur Freigabe unterscheidet sich je nach Gerät */
+function standortHilfe(){
+  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(ios&&(navigator.standalone||matchMedia('(display-mode:standalone)').matches))return 'Das iPhone sperrt den Standort für dieses Symbol. Prüfe Einstellungen > Datenschutz > Ortungsdienste > Safari und ganz unten Systemdienste. Oder tippe auf die Karte.';
+  if(ios)return 'Standort ist gesperrt. Einstellungen > Datenschutz > Ortungsdienste: deinen Browser erlauben. Oder tippe auf die Karte.';
+  return 'Standort ist nicht erlaubt. Gib ihn in den Browser-Einstellungen frei oder tippe auf die Karte.';
 }
 function meinStandort(still){
   const melde=t=>{if(!still){fehler=t;anzeige()}};
   if(!isSecureContext||!navigator.geolocation)return melde('Standort geht nur über eine https-Adresse. Tippe stattdessen auf die Karte.');
   if(!still){fehler='';$('stand').className='';$('stand').textContent='Standort wird ermittelt …'}
   navigator.geolocation.getCurrentPosition(
-    p=>setzeStart({lng:p.coords.longitude,lat:p.coords.latitude,name:'Dein Standort'}),
-    f=>melde(f.code===1?'Standort ist nicht erlaubt. Gib ihn in den Browser-Einstellungen frei oder tippe auf die Karte.':'Standort nicht gefunden. Tippe auf die Karte oder suche einen Ort.'),
+    p=>{merke.setz('frei.ort','1');setzeStart({lng:p.coords.longitude,lat:p.coords.latitude,name:'Dein Standort'})},
+    f=>melde(f.code===1?standortHilfe():'Standort nicht gefunden. Tippe auf die Karte oder suche einen Ort.'),
     {enableHighAccuracy:true,timeout:12000,maximumAge:30000});
 }
 let suchUhr=0,suchLauf=0;
-function waehle(p,feldId){
+function waehle(o,feldId){
   suchLauf++;$('treffer').hidden=true;$(feldId).blur();
-  (feldId==='q'?setzeStart:setzeZiel)({lng:p.coordinates.longitude,lat:p.coordinates.latitude,name:p.name_preferred||p.name});
+  (feldId==='q'?setzeStart:setzeZiel)({lng:o.lng,lat:o.lat,name:o.name});
 }
-async function suche(feldId,sofort){
-  const q=$(feldId).value.trim().replace(/;/g,' '),id=++suchLauf,liste=$('treffer');
+async function suche(feldId,sofort,alsAdresse){
+  const q=$(feldId).value.trim(),id=++suchLauf,liste=$('treffer');
   if(q.length<2){liste.hidden=true;return}
   const hinweis=t=>{liste.replaceChildren(el('p',{textContent:t}));liste.hidden=false};
   try{
-    const m=start||karte.getCenter();
-    const d=await hole('/search/geocode/v6/forward',{q,language:'de',limit:5,autocomplete:'true',proximity:m.lng.toFixed(4)+','+m.lat.toFixed(4)});
+    const m=start||karte.getCenter(),nah={lng:m.lng,lat:m.lat};
+    if(alsAdresse)hinweis('Adresse wird gesucht …');
+    let orte=alsAdresse?await adresse(q,nah):await vorschlaege(q,nah);
     if(id!==suchLauf)return;
-    const orte=(d.features||[]).map(f=>f.properties).filter(p=>p?.coordinates);
-    if(!orte.length)return hinweis('Nichts gefunden. Schreibweise prüfen oder Ort ergänzen.');
-    if(sofort)return waehle(orte[0],feldId);
-    liste.replaceChildren(...orte.map(p=>el('li',{},el('button',{type:'button',onclick:()=>waehle(p,feldId)},p.name_preferred||p.name,el('small',{textContent:p.place_formatted||''})))));
-    liste.hidden=false;
-  }catch(e){if(id===suchLauf)hinweis(e.message)}
+    if(sofort&&!orte.length&&!alsAdresse){orte=await adresse(q,nah);if(id!==suchLauf)return}
+    if(sofort&&orte.length)return waehle(orte[0],feldId);
+    const zeilen=orte.map(o=>el('li',{},el('button',{type:'button',onclick:()=>waehle(o,feldId)},o.name,el('small',{textContent:o.zusatz}))));
+    if(!alsAdresse)zeilen.push(el('li',{},el('button',{type:'button',className:'adresse',onclick:()=>suche(feldId,false,true)},`„${q}“ als Adresse suchen`)));
+    if(!orte.length&&alsAdresse)return hinweis('Nichts gefunden. Schreibweise prüfen oder Ort ergänzen.');
+    liste.replaceChildren(...zeilen);liste.hidden=false;
+  }catch(e){if(id===suchLauf&&e.name!=='AbortError')hinweis(e.message)}
 }
 
 /* ---------- Tippen auf die Karte: genaue Fahrzeit bis hierher ---------- */
 function antippen(e){
   $('treffer').hidden=true;document.activeElement?.blur?.();
+  const p=e.point,s=p&&an('verkehr')?karte.queryRenderedFeatures([[p.x-9,p.y-9],[p.x+9,p.y+9]],{layers:['stau-linie','stau-punkt']})[0]:null;
+  if(s&&staudaten)return oeffneStau(staudaten.alle[s.properties.i],e.lngLat);
   oeffneTipp(e.lngLat.lng,e.lngLat.lat,null);
+}
+function zeigePopup(lng,lat,inhalt){
+  // Dorthin öffnen, wo zwischen Suchfeld und Bedienfeld mehr Platz ist; reicht er nicht, die Karte nachschieben
+  const p=karte.project([lng,lat]),breit=karte.getContainer().clientWidth,oben=$('suche').getBoundingClientRect().bottom+8,unten=(innerWidth<760?$('panel').getBoundingClientRect().top:innerHeight)-8;
+  const anchor=(p.y-oben<230&&unten-p.y>p.y-oben?'top':'bottom')+(p.x<145?'-left':p.x>breit-145?'-right':'');
+  popup?.remove();popup=new maplibregl.Popup({closeButton:false,maxWidth:'270px',offset:12,anchor}).setLngLat([lng,lat]).setDOMContent(inhalt).addTo(karte);
+  const k=popup.getElement()?.getBoundingClientRect(),weg=!k||innerWidth>=760?0:k.top<oben?k.top-oben:k.bottom>unten?Math.min(k.bottom-unten,k.top-oben):0;
+  if(weg)karte.panBy([0,weg],{duration:ruhig.matches?0:250});
+}
+function oeffneStau(s,o){
+  zeigePopup(o.lng,o.lat,el('div',{className:'tipp'},el('strong',{textContent:s.gesperrt?'Gesperrt':s.min?`Stau: +${s.min} min`:'Meldung'}),
+    el('p',{textContent:[s.titel,s.richtung,s.tempo?`Tempo dort: ${s.tempo} km/h`:'','Autobahn GmbH, '+uhr(staudaten.zeit)+' Uhr'].filter(Boolean).join(' · ')}),
+    el('div',{},el('button',{type:'button',textContent:'Fahrzeit bis hier',onclick:()=>oeffneTipp(o.lng,o.lat,null)}))));
 }
 function oeffneTipp(lng,lat,ort){
   const kopf=el('strong'),zeile=el('p'),name=ort?.name||PUNKT;
   const k=el('div',{className:'tipp'},kopf,zeile,el('div',{},
     ...(start?[el('button',{type:'button',textContent:'Als Ziel',onclick:()=>setzeZiel({lng,lat,name})})]:[]),
     el('button',{type:'button',textContent:'Hier starten',onclick:()=>setzeStart({lng,lat,name})})));
-  const setz=(m,km)=>{kopf.textContent=(ort?ort.name+': ':'')+dauerText(Math.max(1,m));zeile.textContent=`${kmText(km)}, im Schnitt ${zahl(km/m*60)} km/h`};
+  const setz=(m,km,s=[])=>{kopf.textContent=(ort?ort.name+': ':'')+dauerText(Math.max(1,m));zeile.textContent=`${kmText(km)}, im Schnitt ${zahl(km/m*60)} km/h`+(s.length?`, davon ${s.reduce((v,x)=>v+x.min,0)} min Stau`:'')};
   if(ort?.min)setz(ort.min,ort.km);
   else if(!start){kopf.textContent='Von hier losfahren?';zeile.hidden=true}
   else{
     kopf.textContent='Fahrzeit …';zeile.textContent='mit aktuellem Verkehr';
-    messe([[lng,lat]],'verkehr',abbruch.signal).then(([m])=>{
-      if(m.min<Infinity&&m.km>0)setz(m.min,m.km);else{kopf.textContent='Nicht erreichbar';zeile.textContent='Keine Straßenverbindung gefunden'}
-    }).catch(f=>{kopf.textContent='Keine Fahrzeit';zeile.textContent=f.message||''});
+    wegzeit([start.lng,start.lat],[lng,lat],abbruch.signal).then(r=>setz(r.min,r.km,r.staus))
+      .catch(f=>{if(f.name!=='AbortError'){kopf.textContent='Keine Fahrzeit';zeile.textContent=f.message||''}});
   }
-  popup?.remove();
-  popup=new mapboxgl.Popup({closeButton:false,maxWidth:'260px',offset:12}).setLngLat([lng,lat]).setDOMContent(k).addTo(karte);
+  zeigePopup(lng,lat,k);
 }
 
 /* ---------- Orte, die gleich weit weg sind ---------- */
@@ -837,7 +1100,7 @@ function ortePruefen(leeren){
   $('ortetitel').textContent=anZiel&&zielort?`So weit weg wie ${zielort.name}`:`Orte in ${dauerText(T)} Fahrt`;
   $('ortetext').textContent=!start?'Wähle zuerst einen Startpunkt.'
     :!orteZeit&&leeren||!gezeigt?.fertig?'Orte werden gesucht …'
-    :treffer.length?`${dauerText(T)}, höchstens ${toleranz(T)} min Abweichung. Einzeln mit aktuellem Verkehr geprüft um ${uhr(orteZeit)} Uhr.`
+    :treffer.length?`${dauerText(T)}, höchstens ${toleranz(T)} min Abweichung. Jeder Ort einzeln gemessen um ${uhr(orteZeit)} Uhr.`
     :'Kein passender Ort gefunden. Zoome an die Linie heran und prüfe den Ausschnitt.';
   $('liste').replaceChildren(...treffer.map(o=>el('li',{},el('button',{type:'button',onclick:()=>{autoZoom=false;karte.easeTo({center:[o.lng,o.lat],zoom:Math.max(karte.getZoom(),9),duration:ruhig.matches?0:600});oeffneTipp(o.lng,o.lat,o);anzeige()}},
     el('strong',{textContent:o.name}),el('span',{textContent:`${dauerText(o.min)} · ${kmText(o.km)} · ${himmel(o.w)}`})))));
@@ -847,6 +1110,20 @@ function kartenRuhe(){
   return new Promise(ok=>{const u=setTimeout(ok,6000);karte.once('idle',()=>{clearTimeout(u);ok()});karte.triggerRepaint()});
 }
 /* Kandidaten kommen aus den Kartendaten nahe der Linie, dann wird jede Fahrzeit einzeln gemessen */
+async function messeOrte(wahl,t,bild){
+  const o=[start.lng,start.lat],p=wahl.map(q=>[q.lng,q.lat]),signal=abbruch.signal;
+  // Verkehr: Staus auf dem Weg zu jedem einzelnen Ort, mit TomTom der Aufschlag der jeweiligen Richtung
+  const st=bild.quelle==='bahn'&&bild.anzahl?wichtig(staudaten,x=>inFlaeche(...x.linie[0],bild.flaechen),8):[];
+  let m=t<=60?await zeitenNah(o,p,signal):(await tabelle(o,p,st,signal)).map(x=>({...x,min:x.min*eichung+x.plus}));
+  if(t<=60&&st.length){
+    const v=await tabelle(o,p,st,signal).catch(e=>{if(e.name==='AbortError')throw e;return []});
+    m=m.map((x,i)=>({...x,min:x.min+(v[i]?.plus||0)}));
+  }else if(bild.quelle==='tomtom'){
+    const w=t>60?feld?.delta?.werte:nahwerte.get(t);
+    if(w)m=m.map((x,i)=>({...x,min:x.min+w[Math.round(wahl[i].w/5)%NW]}));
+  }
+  return m;
+}
 async function sucheOrte(mehr){
   if(!start||!gezeigt?.fertig)return;
   if(!mehr){orteZeit=0;ortePruefen(true)}
@@ -866,19 +1143,20 @@ async function sucheOrte(mehr){
       }
       return Math.sqrt(best)};
     const sicht=karte.getBounds(),kand=new Map();
-    for(const f of karte.querySourceFeatures('orte',{sourceLayer:'place_label',filter:['==',['get','class'],'settlement']})){
-      const [lng,lat]=f.geometry.coordinates,name=f.properties.name_de||f.properties.name,k=name+Math.round(lng*20)+'/'+Math.round(lat*20);
+    for(const f of karte.querySourceFeatures('openmaptiles',{sourceLayer:'place'})){
+      const klasse=['city','town','village','hamlet'].indexOf(f.properties.class);if(klasse<0)continue;
+      const [lng,lat]=f.geometry.coordinates,name=f.properties['name:de']||f.properties['name:latin']||f.properties.name,k=name+Math.round(lng*20)+'/'+Math.round(lat*20);
       if(!name||kand.has(k)||geprueft.has(k)||(mehr&&!sicht.contains([lng,lat])))continue;
       const weit=luftlinie(o,[lng,lat]),grenze=Math.max(2,2.5*toleranz(t)*weit/t,t>60?.7*zelleKm(weit):0),d=abstand(lng,lat);
-      if(d<=grenze)kand.set(k,{k,name,lng,lat,rang:f.properties.symbolrank??19,w:richtung(o,[lng,lat]),d:d/grenze});
+      if(d<=grenze)kand.set(k,{k,name,lng,lat,rang:klasse*30+(f.properties.rank??25),w:richtung(o,[lng,lat]),d:d/grenze});
     }
     // reihum aus zwölf Richtungen, größere Orte zuerst
     const sektor=[...Array(12)].map(()=>[]);
     for(const q of kand.values())sektor[Math.floor(q.w/30)%12].push(q);
     sektor.forEach(s=>s.sort((a,b)=>a.rang-b.rang||a.d-b.d));
-    const wahl=[];for(let i=0;wahl.length<36&&sektor.some(s=>s.length>i);i++)for(const s of sektor)if(s[i]&&wahl.length<36)wahl.push(s[i]);
+    const wahl=[];for(let i=0;wahl.length<72&&sektor.some(s=>s.length>i);i++)for(const s of sektor)if(s[i]&&wahl.length<72)wahl.push(s[i]);
     wahl.forEach(q=>geprueft.add(q.k));
-    const m=wahl.length?await messe(wahl.map(q=>[q.lng,q.lat]),'verkehr',abbruch.signal):[];
+    const m=wahl.length?await messeOrte(wahl,t,bild):[];
     if(!gilt())return;
     orteZeit=Date.now();orteT=t;
     const neu=wahl.map((q,i)=>({...q,min:m[i].min,km:m[i].km})).filter(q=>Math.abs(q.min-t)<=toleranz(t)&&!(zielort&&luftlinie([zielort.lng,zielort.lat],[q.lng,q.lat])<1.5));
@@ -886,7 +1164,7 @@ async function sucheOrte(mehr){
     for(const q of neu){
       const e=el('button',{type:'button',className:'ort',ariaLabel:`${q.name}, ${dauerText(q.min)}`},el('i'),el('span',{textContent:q.name}));
       e.addEventListener('click',x=>{x.stopPropagation();oeffneTipp(q.lng,q.lat,q)});
-      orteMarken.push({q,e,m:new mapboxgl.Marker({element:e}).setLngLat([q.lng,q.lat]).addTo(karte)});
+      orteMarken.push({q,e,m:new maplibregl.Marker({element:e}).setLngLat([q.lng,q.lat]).addTo(karte)});
     }
     orteMarken.sort((a,b)=>a.q.rang-b.q.rang);
     ortePruefen(false);namenOrdnen();
@@ -908,50 +1186,50 @@ function namenOrdnen(){
 }
 function orteSchalten(ein){
   $('orte').setAttribute('aria-pressed',ein);
-  if(bereit)karte.setLayoutProperty('orte-daten','visibility',ein?'visible':'none');
   $('ortefeld').hidden=!ein;
   if(ein){infoSchalten(false);orteZeit=0;ortePruefen(true)}else{orteLauf++;ortePruefen(true)}
 }
 
 /* ---------- Infofeld: So wird gerechnet ---------- */
-let fahrten=null;                                      // {T,zeit,liste:[{w,min,km}]} Vergleichsfahrten zur Linie
+let fahrten=null;                                      // {T,bei,ort,zeit,liste:[{w,min,km}]} Vergleichsfahrten zur Linie
 async function tempoMessen(){
   const t=T,ort=start;
   if(!ort||!gezeigt?.fertig)return infoZeichnen();
-  if(t>60){fahrten={T:t,bei:feld?.delta?.T,ort,liste:feld?.delta?.fahrten||[]};return infoZeichnen()}
-  if(fahrten?.ort===ort&&fahrten.T===t&&Date.now()-fahrten.zeit<3e5)return infoZeichnen();
+  if(gezeigt.fahrten){fahrten={T:t,bei:gezeigt.bei,ort,zeit:Date.now(),liste:gezeigt.fahrten};return infoZeichnen()}
+  if(fahrten?.ort===ort&&fahrten.T===t&&Date.now()-fahrten.zeit<6e5)return infoZeichnen();
   infoZeichnen();
-  // 18 Punkte rundum auf der Linie, jeweils echte Strecke und Zeit
-  const r=gezeigt.flaechen.map(f=>f[0]).sort((a,b)=>Math.abs(ringFlaeche(b))-Math.abs(ringFlaeche(a)))[0],o=[ort.lng,ort.lat];
-  const p=r.map(q=>({q,w:richtung(o,q)})),wahl=[...Array(18)].map((_,i)=>p.reduce((a,b)=>{const d=x=>{const y=Math.abs(x.w-i*20);return Math.min(y,360-y)};return d(b)<d(a)?b:a}));
-  const m=await messe(wahl.map(x=>x.q),'verkehr',abbruch.signal);
+  const p=randpunkte(gezeigt.flaechen,24),m=await zeitenNah([ort.lng,ort.lat],p.map(x=>x.ort),abbruch.signal);
   if(ort!==start||t!==T)return;
-  fahrten={T:t,ort,zeit:Date.now(),liste:m.map((x,i)=>({w:wahl[i].w,min:x.min,km:x.km})).filter(x=>x.min<Infinity&&x.km>0)};
+  fahrten={T:t,ort,zeit:Date.now(),liste:m.map((x,i)=>({w:p[i].w,min:Math.max(x.min,t),km:x.km})).filter(x=>x.min<Infinity&&x.km>0)};
   infoZeichnen();
 }
 function infoZeichnen(){
-  const f=fahrten&&fahrten.T===T&&fahrten.ort===start?fahrten.liste.filter(x=>x.km>0&&x.min>0):[],h=[];
+  const f=fahrten&&fahrten.T===T&&fahrten.ort===start?fahrten.liste.filter(x=>x.km>0&&x.min>0&&x.min<Infinity):[],h=['<h2>So wird die Zeit berechnet</h2>'];
   const tempo=l=>l.reduce((s,x)=>s+x.km,0)/l.reduce((s,x)=>s+x.min,0)*60;
-  h.push('<h2>So wird die Zeit berechnet</h2>');
   if(f.length){
     const v=tempo(f),je=HIMMEL.map((_,i)=>{const l=f.filter(x=>Math.round(x.w/45)%8===i);return l.length?tempo(l):0}),max=Math.max(...je);
     h.push(`<div class="tempo"><b>Ø ${zahl(v)} km/h</b><span class="leise">bei ${dauerText(fahrten.bei||T)} Fahrt, aus ${f.length} Strecken vom Start zur Linie</span></div>
       <div class="balken" role="img" aria-label="Durchschnittstempo je Himmelsrichtung: ${je.map((x,i)=>x?HIMMEL[i]+' '+zahl(x)+' km/h':'').filter(Boolean).join(', ')}">${je.map((x,i)=>`<div>${x?`<span>${zahl(x)}</span><i style="height:${x/max*66}px"></i>`:'<span>–</span>'}<small>${HIMMEL[i]}</small></div>`).join('')}</div>`);
   }else h.push(`<p class="leise">${start?'Das Durchschnittstempo erscheint hier, sobald die Linie fertig ist.':'Wähle einen Startpunkt, dann erscheint hier das Durchschnittstempo.'}</p>`);
-  h.push('<p>Es gibt kein festes Durchschnittstempo. Mapbox setzt für jeden Straßenabschnitt ein eigenes Tempo an: aus Tempolimits, dort üblichen Geschwindigkeiten und dem Verkehr der letzten 15 Minuten.</p>');
+  h.push('<p>Es gibt kein festes Durchschnittstempo. Jeder Straßenabschnitt bekommt ein eigenes Tempo: das Tempolimit aus OpenStreetMap oder, wo keines eingetragen ist, einen Richtwert für den Straßentyp. Das entspricht freier Fahrt. Üblicher Berufsverkehr in der Stadt ist darin nicht enthalten.</p>');
   if(route){
     const s=Math.max(...route.baender),d=route.uebl?Math.round(route.min-route.uebl):null;
-    h.push(`<h2 id="infoziel"></h2><p>${kmText(route.km)} in ${dauerText(route.min)}, im Schnitt <b>${zahl(route.km/route.min*60)} km/h</b>.${d===null?'':d>0?` Der Verkehr kostet gerade ${d} min mehr als üblich.`:d<0?` Gerade ${-d} min schneller als üblich.`:' Das entspricht der üblichen Zeit.'}${route.spitze?` Höchstes angesetztes Tempo: ${zahl(route.spitze)} km/h.`:''}</p>
-      <div class="reihen">${['bis 30 km/h','30 bis 60','60 bis 90','90 bis 120','über 120'].map((n,i)=>`<div><span>${n}</span><i style="width:${s?route.baender[i]/s*100:0}%"></i><span>${kmText(route.baender[i])}</span></div>`).join('')}</div>`);
+    h.push(`<h2 id="infoziel"></h2><p>${kmText(route.km)} in ${dauerText(route.min)}, im Schnitt <b>${zahl(route.km/route.min*60)} km/h</b>.${d===null?'':d>0?` Der Verkehr kostet gerade ${d} min mehr als sonst.`:d<0?` Gerade ${-d} min schneller als sonst.`:' Auf der Strecke ist kein Autobahnstau gemeldet.'}${route.spitze?` Schnellster längerer Abschnitt: ${zahl(route.spitze)} km/h.`:''}</p>
+      ${s?`<div class="reihen">${['bis 30 km/h','30 bis 60','60 bis 90','90 bis 110','über 110'].map((n,i)=>`<div><span>${n}</span><i style="width:${route.baender[i]/s*100}%"></i><span>${kmText(route.baender[i])}</span></div>`).join('')}</div>`:''}`);
   }
-  h.push(`<h2>Woher die Linie kommt</h2><p>${T<=60?'Bis 60 min liefert Mapbox die Linie fertig, minutengenau einstellbar und mit aktuellem Verkehr.'
-    :`Über 60 min liefert Mapbox keine fertige Linie. Die App misst deshalb Fahrzeiten zu Punkten rund um den Start${feld?.punkte.size?` (bisher ${zahl(feld.punkte.size)})`:''} mit üblichem Tempo, gleicht sie auf bis zu 27 Strecken mit dem aktuellen Verkehr ab und verbindet gleiche Zeiten. Der Punktabstand liegt bei dieser Fahrzeit um ${kmText(Math.max(1,(f.length?f.reduce((s,x)=>s+x.km,0)/f.length*.78:T*1.1)*QL))}, feinere Buchten zeigt die Linie nicht. An Küsten endet sie am Straßennetz.`}</p>
-    <p>Orte in der Liste und angetippte Punkte werden immer einzeln gemessen, sie sind genauer als die Linie.</p>
-    <p>Alle Zeiten sind reine Fahrzeit bei Abfahrt jetzt, ohne Pausen, Tanken oder Laden. Fährst du schneller oder langsamer als der übliche Verkehr, verschiebt sich die Linie.</p>
-    <p class="leise">Verbrauch auf diesem Gerät im laufenden Monat: ${zahl(zaehler.isochrone)} Isochronen und ${zahl(zaehler.matrix)} Matrix-Fahrzeiten. Mapbox nennt je 100.000 als Freimenge im Monat.</p>
-    <p class="leise">Quellen: <a href="https://docs.mapbox.com/help/dive-deeper/directions/" target="_blank" rel="noopener">Fahrzeiten</a>, <a href="https://docs.mapbox.com/api/navigation/isochrone/" target="_blank" rel="noopener">Isochronen</a>, <a href="https://docs.mapbox.com/api/navigation/matrix/" target="_blank" rel="noopener">Matrix</a>, <a href="https://www.mapbox.com/pricing" target="_blank" rel="noopener">Preise</a></p>`);
+  h.push(`<h2>Verkehr</h2><p>${schluessel&&!hinweisTomtom?'Aktueller Verkehr auf allen Straßen von TomTom. Bis zu 18 Vergleichsfahrten in alle Richtungen verschieben die Linie.'
+    :'Staus kommen live von der Autobahn GmbH, aber nur für deutsche Autobahnen. Liegt ein Stau auf dem schnellsten Weg, rückt die Linie dahinter nach innen. Stadt- und Landstraßen gelten als frei. Mögliche Umfahrungen rechnet die App nicht ein.'}</p>
+    ${hinweisTomtom?`<p class="warnung" id="infotomtom"></p>`:''}<button class="voll-knopf" id="infokey" type="button">${schluessel?'TomTom-Schlüssel ändern':'Verkehr auf allen Straßen einschalten'}</button>
+    <h2>Woher die Linie kommt</h2><p>${T<=60?'Bis 60 min kommt die Linie fertig vom freien Routenrechner Valhalla, minutengenau einstellbar.'
+    :gezeigt?.grob?'Der freie Rechendienst für lange Strecken ist gerade nicht erreichbar. Die Linie beruht deshalb nur auf 18 einzelnen Routen und ist grob.'
+    :`Über 60 min misst die App Fahrzeiten zu Punkten rund um den Start${feld?.punkte.size?` (bisher ${zahl(feld.punkte.size)})`:''} mit dem freien Rechner OSRM und verbindet gleiche Zeiten. Der Punktabstand liegt bei dieser Fahrzeit um ${kmText(Math.max(1,(f.length?f.reduce((s,x)=>s+x.km,0)/f.length*.78:T*1.1)*QL))}, feinere Buchten zeigt die Linie nicht. Stichprobe für 2 h 30 ab Freiberg am Neckar: Die Hälfte der Linie lag höchstens 5 min daneben, vier Fünftel höchstens 12 min. An Küsten endet sie am Straßennetz.`}</p>
+    <p>Orte in der Liste und angetippte Punkte werden einzeln gemessen, sie sind genauer als die Linie. Alle Zeiten sind reine Fahrzeit bei Abfahrt jetzt, ohne Pausen, Tanken oder Laden.</p>
+    <p>Die Rechendienste betreibt der Verein FOSSGIS kostenlos. Erlaubt ist eine Abfrage pro Sekunde, deshalb brauchen lange Zeiten einige Sekunden.</p>
+    <p class="leise">Quellen: Karte <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a>, Straßen © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (<a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Fehler melden</a>), Tempo <a href="https://valhalla.github.io/valhalla/concepts/speeds/" target="_blank" rel="noopener">Valhalla</a>, lange Strecken <a href="https://project-osrm.org" target="_blank" rel="noopener">OSRM</a> auf den <a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener">FOSSGIS-Servern</a>, Staus <a href="https://autobahn.api.bund.dev/" target="_blank" rel="noopener">Autobahn GmbH</a>, Orte <a href="https://photon.komoot.io" target="_blank" rel="noopener">Photon</a>, <a href="https://open-meteo.com/en/docs/geocoding-api" target="_blank" rel="noopener">Open-Meteo</a> und <a href="https://nominatim.org" target="_blank" rel="noopener">Nominatim</a></p>`);
   $('infofeld').innerHTML=h.join('');
   if(route)$('infoziel').textContent='Strecke nach '+zielort.name;
+  if(hinweisTomtom)$('infotomtom').textContent=hinweisTomtom+' Bis dahin gelten die Autobahnstaus.';
+  $('infokey').onclick=()=>zeigeEinrichten();
 }
 function infoSchalten(ein){
   $('info').setAttribute('aria-expanded',ein);$('infofeld').hidden=!ein;
@@ -961,52 +1239,38 @@ function infoSchalten(ein){
 
 /* ---------- Start der App ---------- */
 function zeigeEinrichten(text=''){
-  $('meldung').textContent=text;$('token').value=token;$('zurueck').hidden=!bereit;$('einrichten').hidden=false;
+  $('meldung').textContent=text;$('token').value=schluessel;$('ohne').hidden=!schluessel;$('einrichten').hidden=false;$('einrichten').scrollTop=0;
 }
 function ladeDatei(tag,werte){
   return new Promise((ok,nein)=>{const e=Object.assign(document.createElement(tag),werte);e.onload=ok;e.onerror=()=>{e.remove();nein()};document.head.append(e)});
 }
 async function ladeBibliothek(){
-  if(window.mapboxgl)return;
-  for(const v of GL_VERSIONEN)try{
-    await Promise.all([ladeDatei('link',{rel:'stylesheet',href:`${API}/mapbox-gl-js/v${v}/mapbox-gl.css`}),
-                       ladeDatei('script',{src:`${API}/mapbox-gl-js/v${v}/mapbox-gl.js`})]);
-    if(window.mapboxgl)return;
+  for(const u of BIBLIOTHEK)try{
+    await Promise.all([ladeDatei('link',{rel:'stylesheet',href:u+'.css'}),ladeDatei('script',{src:u+'.js'})]);
+    if(window.maplibregl)return;
   }catch{}
   throw new Error('Die Karte lässt sich hier nicht laden. Öffne die App über ihre https-Adresse im Browser (Safari oder Chrome), nicht in einer Dateivorschau, und prüfe die Internetverbindung.');
 }
-async function oeffne(){
-  await ladeBibliothek();
-  if(!mapboxgl.supported())throw new Error('Dieser Browser kann die Karte nicht darstellen (WebGL 2 fehlt). Bitte Safari oder Chrome aktualisieren.');
-  let blick=null;try{blick=JSON.parse(merke.lies('iso.blick'))}catch{}
-  await new Promise((ok,nein)=>{
-    karte=new mapboxgl.Map({accessToken:token,container:'karte',style:'mapbox://styles/mapbox/standard',
-      config:{basemap:{lightPreset:dunkel.matches?'night':'day',show3dObjects:false,showTransitLabels:false}},
-      center:blick?.c||[10.2,50.8],zoom:blick?.z||5.2,language:'de',projection:'mercator',
-      dragRotate:false,pitchWithRotate:false,touchPitch:false,maxPitch:0,attributionControl:false});
-    karte.addControl(new mapboxgl.AttributionControl({compact:true}),'bottom-right');
+async function starte(){
+  try{
+    const [s]=await Promise.all([stil(),ladeBibliothek()]);
+    let blick=null;try{blick=JSON.parse(merke.lies('iso.blick'))}catch{}
+    try{
+      karte=new maplibregl.Map({container:'karte',style:s,center:blick?.c||[10.2,50.8],zoom:blick?.z||5.2,
+        dragRotate:false,pitchWithRotate:false,touchPitch:false,maxPitch:0,attributionControl:{compact:true,customAttribution:'Routen: FOSSGIS · Staus: Autobahn GmbH'}});
+    }catch{throw new Error('Dieser Browser kann die Karte nicht darstellen (WebGL 2 fehlt). Bitte Safari oder Chrome aktualisieren.')}
     karte.touchZoomRotate.disableRotation();
-    const zuLang=setTimeout(()=>{karte.remove();karte=null;nein(new Error(fehlerText(0)))},30000);
-    karte.on('style.load',()=>{if(bereit)return;clearTimeout(zuLang);ebenen();bereit=true;if(!an('verkehr'))schalteVerkehr();ok()});
-    karte.on('error',e=>{const s=e.error?.status;
-      if(!bereit&&karte&&(s===401||s===403)){clearTimeout(zuLang);karte.remove();karte=null;nein(Object.assign(new Error(fehlerText(s)),{status:s}))}});
     karte.on('click',antippen);
     karte.on('movestart',e=>{if(e.originalEvent){autoZoom=false;anzeige()}});
     karte.on('moveend',()=>{namenOrdnen();const c=karte.getCenter();merke.setz('iso.blick',JSON.stringify({c:[+c.lng.toFixed(3),+c.lat.toFixed(3)],z:+karte.getZoom().toFixed(1)}))});
-  });
-}
-async function starte(){
-  $('los').disabled=true;$('los').textContent='Karte wird geöffnet …';$('meldung').textContent='';
-  try{
-    await oeffne();
-    $('einrichten').hidden=true;merke.setz('iso.token',token);anzeige();
-    // Standort nur von selbst abfragen, wenn er früher schon erlaubt wurde
+    await new Promise((ok,nein)=>{const u=setTimeout(()=>nein(new Error('Die Karte antwortet nicht. Internet prüfen und neu laden.')),30000);karte.once('style.load',()=>{clearTimeout(u);ok()})});
+    einzeichnen();anzeige();staus(false);
+    // Standort nur von selbst abfragen, wenn er hier schon einmal geklappt hat oder erlaubt ist
     const e=await navigator.permissions?.query({name:'geolocation'}).catch(()=>null);
-    if(e?.state==='granted'&&!start)meinStandort(true);
-  }catch(f){zeigeEinrichten(f.message)}
-  finally{$('los').disabled=false;$('los').textContent='Karte öffnen'}
+    if((e?.state==='granted'||merke.lies('frei.ort')&&e?.state!=='denied')&&!start)meinStandort(true);
+  }catch(f){fehler=f.message;anzeige();console.warn(f)}
 }
-function schalteVerkehr(){if(bereit)for(const l of ['verkehr-gross','verkehr-klein'])karte.setLayoutProperty(l,'visibility',an('verkehr')?'visible':'none')}
+function schalteVerkehr(){if(bereit)for(const l of ['stau-rand','stau-linie','stau-punkt','fluss'])if(karte.getLayer(l))karte.setLayoutProperty(l,'visibility',an('verkehr')?'visible':'none')}
 const umschalten=id=>$(id).setAttribute('aria-pressed',!an(id));
 
 $('neu').onclick=()=>aktualisiere(false);
@@ -1021,32 +1285,32 @@ $('zurzeit').onclick=()=>{if(!route)return;setzeZeit(route.min);anZiel=true;auto
 $('zielweg').onclick=loescheZiel;
 for(const f of ['q','z']){
   $(f).addEventListener('focus',()=>$(f).select());
-  $(f).addEventListener('input',()=>{clearTimeout(suchUhr);suchUhr=setTimeout(()=>bereit&&suche(f,false),280)});
+  $(f).addEventListener('input',()=>{clearTimeout(suchUhr);suchUhr=setTimeout(()=>bereit&&suche(f,false),350)});
   $(f).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(suchUhr);bereit&&suche(f,true)}if(e.key==='Escape')$('treffer').hidden=true});
 }
 $('menue').onclick=()=>zeigeEinrichten();
 $('zurueck').onclick=()=>{$('einrichten').hidden=true};
-$('formular').addEventListener('submit',e=>{
+$('ohne').onclick=()=>{merke.setz('frei.tomtom',null);location.reload()};
+$('formular').addEventListener('submit',async e=>{
   e.preventDefault();
-  const t=$('token').value.trim();
-  if(t.startsWith('sk.'))return $('meldung').textContent='Das ist ein geheimer Schlüssel (sk.). Bitte den öffentlichen nehmen, er beginnt mit pk.';
-  if(!/^pk\.[\w-]+\.[\w-]+$/.test(t))return $('meldung').textContent='Das sieht nicht nach einem Mapbox-Schlüssel aus. Er beginnt mit pk. und enthält zwei Punkte.';
-  if(bereit&&t===token){$('einrichten').hidden=true;return}
-  token=t;
-  if(bereit){merke.setz('iso.token',t);location.reload();return}
-  starte();
+  const t=$('token').value.trim(),m=$('meldung');
+  if(!/^[\w-]{20,}$/.test(t))return m.textContent='Das sieht nicht nach einem TomTom-Schlüssel aus. Er ist eine lange Folge aus Buchstaben und Ziffern ohne Leerzeichen.';
+  $('los').disabled=true;m.textContent='Schlüssel wird geprüft …';
+  try{await routeTomtom([9.18,48.78],[9.19,48.9],t,true);merke.setz('frei.tomtom',t);location.reload()}
+  catch(f){m.textContent=f.message}
+  finally{$('los').disabled=false}
 });
-dunkel.addEventListener('change',farben);
+dunkel.addEventListener('change',stilWechsel);
 let passUhr=0;
 const masse=new ResizeObserver(()=>{document.documentElement.style.setProperty('--panel',Math.min($('panel').offsetHeight,innerHeight*.75)+(innerWidth<760?0:16)+'px');
   if(!zieht){reglerZeichnen();clearTimeout(passUhr);passUhr=setTimeout(()=>!zieht&&einpassen(300),200)}});
 masse.observe($('panel'));
-/* Verkehr von selbst auffrischen: kurze Zeiten alle 5 min, lange alle 10 min */
-const frisch=()=>{if(document.visibilityState==='visible'&&start&&!offen&&!zieht&&Date.now()-letzterAbruf>(T<=60?3e5:6e5))aktualisiere(true)};
+/* Verkehr von selbst auffrischen: alle zehn Minuten, solange die App sichtbar ist */
+const frisch=()=>{if(document.visibilityState==='visible'&&start&&!offen&&!zieht&&Date.now()-letzterAbruf>6e5)aktualisiere(true)};
 setInterval(frisch,30000);
 document.addEventListener('visibilitychange',frisch);
 reglerZeichnen();anzeige();
-token?starte():zeigeEinrichten();
+starte();
 }
 </script>
 </body>
